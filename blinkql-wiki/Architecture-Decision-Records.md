@@ -13,6 +13,7 @@ Significant technical decisions are recorded here so contributors can see not on
 | ADR-007 | Start single-threaded; adopt multithreading only if benchmarks justify it | Accepted |
 | ADR-008 | Self-host the DuckDB-wasm assets | Accepted |
 | ADR-009 | Compose shadcn/ui components on Base UI; keep every visual value in one token file | Accepted |
+| ADR-010 | Biome for linting and formatting instead of ESLint + Prettier | Accepted |
 
 ---
 
@@ -133,6 +134,24 @@ Significant technical decisions are recorded here so contributors can see not on
 - ➕ The whole look changes in one file, with contrast checked in CI.
 - ➖ Component source is copied into the repository, so upstream fixes have to be pulled in deliberately.
 - ➖ Many older shadcn/ui examples and blog posts assume Radix. Use the Base UI tab in shadcn/ui's docs, and don't mix in Radix packages.
+
+---
+
+## ADR-010: Biome for linting and formatting instead of ESLint + Prettier
+
+**Context.** The Tech Stack originally listed ESLint (with `typescript-eslint` and `eslint-plugin-react-hooks`) for linting and Prettier for formatting. That is two tools, two config files and several plugins that have to agree with each other, and both run on every save and in CI.
+
+**Decision.** Use **Biome** for linting, formatting and import sorting, configured in `biome.json`. Rules start from Biome's `recommended` preset and are made moderately strict: unused imports, variables and parameters, `any`, missing `import type` and React hooks violations are errors; non-null assertions and stray `console.log` calls are warnings. Code is formatted with 2 spaces, double quotes, semicolons and a 100-column line width. Generated shadcn/ui files in `src/components/ui/` are formatted but not linted, so upstream code can be pulled in unchanged.
+
+**Alternatives considered.**
+- *ESLint + Prettier:* the largest rule ecosystem, but two tools to configure and keep in step, and noticeably slower on every save and in CI.
+- *Oxlint (Vite's template default) + Prettier:* very fast linting, but still needs a separate formatter.
+
+**Consequences.**
+- ➕ One fast tool and one config file for linting, formatting and import order; one VS Code extension.
+- ➕ Includes the React hooks rules (`useExhaustiveDependencies`, `useHookAtTopLevel`) and Tailwind CSS directive parsing.
+- ➖ Fewer plugins than ESLint. Rules that only exist as ESLint plugins (for example `eslint-plugin-jsx-a11y`'s full set) aren't available, though Biome covers most accessibility rules.
+- ➖ Contributors used to Prettier may see small formatting differences.
 
 ---
 

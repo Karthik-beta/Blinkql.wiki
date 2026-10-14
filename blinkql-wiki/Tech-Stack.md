@@ -37,8 +37,7 @@ flowchart LR
 | Purpose | Tool |
 |---|---|
 | Package manager | **pnpm** |
-| Linting | **ESLint** with `typescript-eslint` and `eslint-plugin-react-hooks` |
-| Formatting | **Prettier** |
+| Linting & formatting | **Biome**, one tool for both, including the React hooks rules; see [ADR-010](Architecture-Decision-Records) |
 | Unit & integration tests | **Vitest** + **React Testing Library** |
 | End-to-end tests | **Playwright** (Chromium, Firefox, WebKit) |
 | Accessibility checks | **axe-core** via `@axe-core/playwright` |

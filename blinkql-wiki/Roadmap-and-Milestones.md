@@ -15,7 +15,7 @@ flowchart LR
 *Goal: a solid base so every later change is fast, safe and measurable.*
 
 - Vite + React + TypeScript (strict) scaffold with shadcn/ui and Tailwind CSS
-- ESLint, Prettier, Vitest and Playwright configured
+- Biome, Vitest and Playwright configured
 - GitHub Actions CI: typecheck, lint, test, build
 - Vercel production and preview deployments, with cross-origin isolation headers
 - Benchmark harness skeleton and deterministic dataset generator

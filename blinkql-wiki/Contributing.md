@@ -19,7 +19,7 @@ Thanks for your interest in Blinkql! Contributions of every size are welcome, an
 
 ## Development setup
 
-**Prerequisites:** Node.js (current LTS) and [pnpm](https://pnpm.io/).
+**Prerequisites:** Node.js 24 (the version in `.nvmrc`) and [pnpm](https://pnpm.io/). Node's Corepack provides the exact pnpm version the project pins: run `corepack enable pnpm` once.
 
 ```bash
 git clone https://github.com/Karthik-beta/Blinkql.git
@@ -32,7 +32,8 @@ pnpm dev          # start the dev server at http://localhost:5173
 
 ```bash
 pnpm typecheck    # TypeScript, strict mode
-pnpm lint         # ESLint
+pnpm lint         # Biome lint rules
+pnpm check        # Biome lint + formatting + import order (pnpm check:fix applies fixes)
 pnpm test         # unit and integration tests (Vitest)
 pnpm test:e2e     # end-to-end tests (Playwright)
 pnpm bench        # benchmark suite
