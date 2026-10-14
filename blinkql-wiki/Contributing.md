@@ -46,7 +46,7 @@ pnpm build        # production build
 
 1. **Discuss first for big changes.** For anything beyond a small fix, open an issue or discussion so effort isn't wasted.
 2. **Fork and branch** from `main`: `feat/csv-dialect-override`, `fix/grid-scroll-jump`, `perf/arrow-lazy-cells`, `docs/use-case-logs`.
-3. **Commit with [Conventional Commits](https://www.conventionalcommits.org/)**, for example `feat(editor): add schema-aware autocomplete` or `perf(grid): render rows from Arrow vectors`.
+3. **Commit with [Conventional Commits](https://www.conventionalcommits.org/)**, for example `feat(editor): add schema-aware autocomplete` or `perf(grid): render rows from Arrow vectors`. `pnpm install` sets up git hooks (Lefthook) that reject non-conventional messages and run `biome check` on staged files. PRs are squash-merged, so the **PR title** is checked the same way in CI.
 4. **Open a pull request** and fill in the template.
 5. **CI must pass**: typecheck, lint, tests, build and bundle-size check.
 

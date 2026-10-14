@@ -44,7 +44,7 @@ flowchart LR
 | Benchmarks | Custom Playwright-driven harness using the User Timing API (`performance.mark` / `measure`), plus **tinybench** for micro-benchmarks |
 | Performance audits | **Lighthouse CI**, React Profiler, Chrome DevTools performance traces |
 | Bundle budgets | **size-limit**, with `rollup-plugin-visualizer` for analysis |
-| Commit conventions | **Conventional Commits**, enforced with **commitlint** |
+| Commit conventions | **Conventional Commits**, enforced with **commitlint**: locally through a **Lefthook** `commit-msg` hook, and on PR titles in CI |
 | Releases & changelog | **release-please** |
 | Dependency updates | **Dependabot** |
 
