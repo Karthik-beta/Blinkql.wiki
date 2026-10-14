@@ -1,0 +1,129 @@
+# Architecture Decision Records
+
+Significant technical decisions are recorded here so contributors can see not only *what* was chosen, but *why*, and what was given up. A new ADR is added whenever a decision is hard to reverse or shapes the rest of the codebase.
+
+| ADR | Decision | Status |
+|---|---|---|
+| ADR-001 | Client-only architecture, no backend | Accepted |
+| ADR-002 | React + Vite instead of Next.js | Accepted |
+| ADR-003 | DuckDB-wasm's worker-based API; heavy work off the main thread | Accepted |
+| ADR-004 | Keep query results as Arrow, outside React state | Accepted |
+| ADR-005 | CodeMirror 6 instead of Monaco | Accepted |
+| ADR-006 | Canvas charts with SQL-side aggregation | Accepted |
+| ADR-007 | Start single-threaded; adopt multithreading only if benchmarks justify it | Accepted |
+| ADR-008 | Self-host the DuckDB-wasm assets | Accepted |
+
+---
+
+## ADR-001: Client-only architecture, no backend
+
+**Context.** Blinkql's core promises are privacy and zero setup. DuckDB-wasm can run the full analytical workload in the browser.
+
+**Decision.** Blinkql has no application backend. It is deployed as static files.
+
+**Consequences.**
+- ➕ User data cannot reach a server, because there is none.
+- ➕ Hosting is close to free and scales to any number of users; there is nothing to operate.
+- ➖ Capacity is bounded by the user's device memory and CPU.
+- ➖ No server-side collaboration. Sharing is limited to links that carry queries, not data.
+- ➖ No direct database connections.
+
+---
+
+## ADR-002: React + Vite instead of Next.js
+
+**Context.** Blinkql is a single-page app with no server rendering or SEO needs beyond a landing view. It relies on browser-only APIs: Web Workers, WebAssembly, OPFS.
+
+**Decision.** A React single-page app built with Vite.
+
+**Alternatives considered.**
+- *Next.js:* server rendering and server components add complexity with no benefit here, and browser-only APIs would need client-only boundaries throughout.
+- *Svelte 5 / SolidJS:* fine-grained reactivity suits data-heavy UIs and has a smaller runtime. Not chosen because React has the broadest ecosystem and contributor familiarity, and because Blinkql keeps large data outside framework state (ADR-004), which removes most of the reactivity advantage on the hot paths.
+
+**Consequences.** Unnecessary re-renders must be actively prevented with profiling, selector-based subscriptions, and memoization where measurements show it helps.
+
+---
+
+## ADR-003: DuckDB-wasm's worker-based API; heavy work off the main thread
+
+**Context.** Queries over large files can take seconds. Any of that work on the main thread freezes scrolling, typing and clicks.
+
+**Decision.** Use DuckDB-wasm's asynchronous, Web Worker–based API for all query execution. Any other CPU-heavy work (large exports, file conversion, expensive formatting) moves to a dedicated worker, exposed through a typed Comlink API, once profiling shows it's needed.
+
+**Consequences.**
+- ➕ The UI stays responsive during long queries.
+- ➖ All engine access is asynchronous, and results cross a thread boundary, which ADR-004 addresses.
+
+---
+
+## ADR-004: Keep query results as Arrow, outside React state
+
+**Context.** Converting a million-row result into JavaScript row objects and putting it into React state costs time, memory and large re-renders.
+
+**Decision.** Results are stored as Apache Arrow tables in a result store outside React. Components subscribe to small derived values (row count, column metadata, the visible window), and cell values are read lazily from Arrow vectors at render time.
+
+**Consequences.**
+- ➕ Memory and render cost scale with what's on screen, not with result size.
+- ➖ The result store needs its own subscription mechanism and careful lifecycle management, such as releasing old results.
+
+---
+
+## ADR-005: CodeMirror 6 instead of Monaco
+
+**Context.** The editor needs SQL highlighting, autocomplete and good keyboard support, while cold-start time is a key performance budget.
+
+**Decision.** CodeMirror 6 with `@codemirror/lang-sql`.
+
+**Consequences.**
+- ➕ Much smaller footprint than Monaco; modular, so only what's used ships.
+- ➖ Fewer IDE-grade features out of the box. Schema-aware completion is built in-house.
+
+---
+
+## ADR-006: Canvas charts with SQL-side aggregation
+
+**Context.** SVG charting libraries create a DOM node per mark and slow down sharply with large series.
+
+**Decision.** Use canvas renderers (Apache ECharts' canvas mode, uPlot for dense time series), and aggregate or bucket data in SQL before charting.
+
+**Consequences.**
+- ➕ Charts stay smooth regardless of source data size.
+- ➖ Canvas charts need extra work for accessibility: data-table fallbacks and descriptive labels.
+
+---
+
+## ADR-007: Start single-threaded; adopt multithreading only if benchmarks justify it
+
+**Context.** DuckDB-wasm offers bundles with different capabilities; multithreading requires cross-origin isolation and `SharedArrayBuffer`.
+
+**Decision.** Ship with the bundle DuckDB-wasm selects by feature detection. Evaluate the multithreaded bundle as experiment **P-08** and adopt it only if it shows a meaningful gain without stability or compatibility cost.
+
+**Consequences.** Decisions about threading are driven by data. Cross-origin isolation headers are configured from the start so the experiment is possible.
+
+---
+
+## ADR-008: Self-host the DuckDB-wasm assets
+
+**Context.** DuckDB-wasm can load its WebAssembly and worker files from a public CDN.
+
+**Decision.** Serve these files from Blinkql's own origin, version-pinned and cached with long-term immutable headers.
+
+**Consequences.**
+- ➕ Works cleanly under cross-origin isolation (COEP) and a strict Content Security Policy.
+- ➕ No runtime dependency on a third-party CDN; full control over caching and versions.
+- ➖ The engine files count toward Blinkql's own hosting bandwidth.
+
+---
+
+## Proposing a new ADR
+
+Open a [Discussion](https://github.com/Karthik-beta/Blinkql/discussions) describing the problem. Once there's agreement, add an ADR to this page in a pull request using this template:
+
+```markdown
+## ADR-XXX: <decision title>
+
+**Context.** What problem or force led to this decision?
+**Decision.** What we're doing.
+**Alternatives considered.** What else we looked at, and why not.
+**Consequences.** ➕ What gets better. ➖ What gets worse or harder.
+```

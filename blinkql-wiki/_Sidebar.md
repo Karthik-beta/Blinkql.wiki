@@ -1,0 +1,21 @@
+### ⚡ Blinkql
+[Home](Home) · [Live app](https://blinkql.vercel.app)
+
+**Project**
+- [Vision & Motivation](Vision-and-Motivation)
+- [Market Gap & Positioning](Market-Gap-and-Positioning)
+- [Use Cases](Use-Cases)
+- [Goals & Non-Goals](Goals-and-Non-Goals)
+- [Roadmap & Milestones](Roadmap-and-Milestones)
+
+**Engineering**
+- [Tech Stack](Tech-Stack)
+- [Architecture](Architecture)
+- [Performance & Benchmarks](Performance-and-Benchmarks)
+- [Decision Records (ADRs)](Architecture-Decision-Records)
+- [Privacy & Security](Privacy-and-Security)
+- [Browser Support & Limitations](Browser-Support-and-Limitations)
+
+**Community**
+- [Contributing](Contributing)
+- [FAQ](FAQ)

@@ -1,0 +1,1 @@
+⚡ **Blinkql**: queries in the blink of an eye · MIT licensed · [Live app](https://blinkql.vercel.app) · [Issues](https://github.com/Karthik-beta/Blinkql/issues) · [Discussions](https://github.com/Karthik-beta/Blinkql/discussions)

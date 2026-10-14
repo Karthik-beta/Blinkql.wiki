@@ -1,0 +1,81 @@
+# Tech Stack
+
+Blinkql is a static, client-only single-page application. Everything below runs in the user's browser; the only infrastructure is static hosting.
+
+## At a glance
+
+```mermaid
+flowchart LR
+  UI["React + TypeScript UI<br/>shadcn/ui · Tailwind"] -->|SQL| W["DuckDB-wasm<br/>(Web Worker)"]
+  W -->|Arrow record batches| UI
+  W <--> S[("OPFS / IndexedDB")]
+  W <-->|HTTP range requests| R["Remote Parquet / CSV"]
+```
+
+## Application
+
+| Layer | Choice | Why |
+|---|---|---|
+| Language | **TypeScript** (strict mode, `noUncheckedIndexedAccess`) | Type safety across the UI and the engine boundary |
+| UI framework | **React** | Mature ecosystem, widely known by contributors. Keeping React fast with large data is part of the engineering challenge; see [ADR-002](Architecture-Decision-Records) |
+| Build tool & dev server | **Vite** | Fast builds, first-class Web Worker and WebAssembly handling, static output |
+| Query engine | **DuckDB-wasm** (`@duckdb/duckdb-wasm`) | Columnar analytical SQL in the browser; native CSV, Parquet and JSON readers; reads remote files with HTTP range requests |
+| In-memory data format | **Apache Arrow JS** (`apache-arrow`) | Columnar results that cross the worker boundary without row-by-row conversion |
+| Threading | **Web Workers**: DuckDB-wasm's worker-based async API, plus **Comlink** for any additional Blinkql workers | Query execution and heavy processing stay off the main thread |
+| SQL editor | **CodeMirror 6** with `@codemirror/lang-sql` | Lightweight and modular, with schema-aware autocomplete; see [ADR-005](Architecture-Decision-Records) |
+| Results grid | **TanStack Virtual**, evolving to a **custom canvas-rendered grid** | Only visible rows are rendered; the canvas grid is a planned performance milestone |
+| Charts | **Apache ECharts** (canvas renderer), plus **uPlot** for dense time series | Canvas rendering scales to large point counts where SVG struggles |
+| UI components | **shadcn/ui** (Radix UI primitives) + **Tailwind CSS** | Accessible primitives and a consistent design, with components owned in the repo |
+| Icons | **lucide-react** | Consistent, tree-shakeable icon set |
+| UI state | **Zustand** | Minimal, selector-based subscriptions. Large result data is deliberately kept *outside* React state; see [ADR-004](Architecture-Decision-Records) |
+| Local persistence | **OPFS** for data files, **IndexedDB** for saved queries, history and settings | Fast, origin-private storage that survives reloads |
+| Offline (planned) | **Service worker** via `vite-plugin-pwa` | Caches the app shell and engine for instant repeat loads and offline use |
+
+## Quality, testing & performance tooling
+
+| Purpose | Tool |
+|---|---|
+| Package manager | **pnpm** |
+| Linting | **ESLint** with `typescript-eslint` and `eslint-plugin-react-hooks` |
+| Formatting | **Prettier** |
+| Unit & integration tests | **Vitest** + **React Testing Library** |
+| End-to-end tests | **Playwright** (Chromium, Firefox, WebKit) |
+| Accessibility checks | **axe-core** via `@axe-core/playwright` |
+| Benchmarks | Custom Playwright-driven harness using the User Timing API (`performance.mark` / `measure`), plus **tinybench** for micro-benchmarks |
+| Performance audits | **Lighthouse CI**, React Profiler, Chrome DevTools performance traces |
+| Bundle budgets | **size-limit**, with `rollup-plugin-visualizer` for analysis |
+| Commit conventions | **Conventional Commits**, enforced with **commitlint** |
+| Releases & changelog | **release-please** |
+| Dependency updates | **Dependabot** |
+
+## Delivery
+
+| Stage | Setup |
+|---|---|
+| Continuous integration | **GitHub Actions**: typecheck, lint, unit tests, build, end-to-end tests, bundle-size check and a benchmark smoke test on every pull request |
+| Preview environments | A **Vercel** preview deployment for every pull request |
+| Production | **Vercel** static hosting at [blinkql.vercel.app](https://blinkql.vercel.app), deployed from `main` |
+| Engine assets | DuckDB-wasm bundles are **self-hosted** (same origin, version-pinned, long-term cached) rather than loaded from a CDN; see [ADR-008](Architecture-Decision-Records) |
+
+Cross-origin isolation headers (required for `SharedArrayBuffer`, multithreading and precise memory measurement) are set in `vercel.json`:
+
+```json
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Cross-Origin-Embedder-Policy", "value": "require-corp" }
+      ]
+    }
+  ]
+}
+```
+
+## Deliberately not in the stack
+
+- **No server framework** (Next.js, a Node API, etc.). There's nothing to render or serve dynamically; see [ADR-001 and ADR-002](Architecture-Decision-Records).
+- **No Redux.** UI state is small, and large data doesn't live in a store.
+- **No Monaco Editor.** It adds several megabytes and hurts cold-start time.
+- **No SVG charting for large series.** SVG creates one DOM node per point and doesn't scale.
