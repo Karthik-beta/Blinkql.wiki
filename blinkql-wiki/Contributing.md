@@ -35,12 +35,12 @@ pnpm typecheck    # TypeScript, strict mode
 pnpm lint         # Biome lint rules
 pnpm check        # Biome lint + formatting + import order (pnpm check:fix applies fixes)
 pnpm test         # unit and integration tests (Vitest)
-pnpm test:e2e     # end-to-end tests (Playwright)
+pnpm test:e2e     # end-to-end tests on Chromium, Firefox and WebKit (Playwright)
 pnpm bench        # benchmark suite
 pnpm build        # production build
 ```
 
-*(Scripts become available with Milestone 0.)*
+Before the first `pnpm test:e2e`, download Playwright's browsers once with `pnpm exec playwright install`. End-to-end tests run against the production build (`pnpm build` + `pnpm preview`), which Playwright starts for you.
 
 ## Workflow
 
