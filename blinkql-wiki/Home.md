@@ -63,6 +63,10 @@ Legend: ✅ Shipped · 🛠️ In progress · 🔜 Planned
 - [Privacy & Security](Privacy-and-Security)
 - [Browser Support & Limitations](Browser-Support-and-Limitations)
 
+**Design**
+- [Design Language](Design-Language): how Blinkql looks, moves, behaves and speaks, and why
+- [Design Tokens](Design-Tokens): the shadcn/ui, Tailwind and CSS implementation
+
 **Plan & participate**
 - [Roadmap & Milestones](Roadmap-and-Milestones)
 - [Contributing](Contributing)

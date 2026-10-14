@@ -16,6 +16,10 @@
 - [Privacy & Security](Privacy-and-Security)
 - [Browser Support & Limitations](Browser-Support-and-Limitations)
 
+**Design**
+- [Design Language](Design-Language)
+- [Design Tokens](Design-Tokens)
+
 **Community**
 - [Contributing](Contributing)
 - [FAQ](FAQ)

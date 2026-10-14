@@ -12,6 +12,7 @@ Significant technical decisions are recorded here so contributors can see not on
 | ADR-006 | Canvas charts with SQL-side aggregation | Accepted |
 | ADR-007 | Start single-threaded; adopt multithreading only if benchmarks justify it | Accepted |
 | ADR-008 | Self-host the DuckDB-wasm assets | Accepted |
+| ADR-009 | Compose shadcn/ui components; keep every visual value in one token file | Accepted |
 
 ---
 
@@ -112,6 +113,24 @@ Significant technical decisions are recorded here so contributors can see not on
 - ➕ Works cleanly under cross-origin isolation (COEP) and a strict Content Security Policy.
 - ➕ No runtime dependency on a third-party CDN; full control over caching and versions.
 - ➖ The engine files count toward Blinkql's own hosting bandwidth.
+
+---
+
+## ADR-009: Compose shadcn/ui components; keep every visual value in one token file
+
+**Context.** Blinkql needs an interface that is consistent, accessible and distinctive (see [Design Language](Design-Language)), built by a small core team and outside contributors, within a tight bundle budget.
+
+**Decision.** Build the interface only from shadcn/ui components (Mira style), composed rather than custom-built. Keep every colour, radius, font and duration as a CSS variable in `src/index.css` ([Design Tokens](Design-Tokens)). The SQL editor, results grid and charts are the only surfaces not built from shadcn/ui, because the architecture requires them, and they read the same tokens.
+
+**Alternatives considered.**
+- *A custom component library:* full control, but far more work and accessibility risk before the product exists.
+- *A packaged component library styled from outside:* faster to start, but harder to make look like Blinkql, and the components can't be trimmed to what's used.
+
+**Consequences.**
+- ➕ Accessible primitives (keyboard, focus, ARIA) from day one, and a workflow most React contributors already know.
+- ➕ The whole look changes in one file, with contrast checked in CI.
+- ➖ Component source is copied into the repository, so upstream fixes have to be pulled in deliberately.
+- ➖ The component base (Base UI, Radix or React Aria) must be chosen at the M0 scaffold. Tech Stack currently lists Radix; the Design Language recommends Base UI, shadcn/ui's default since July 2026.
 
 ---
 
