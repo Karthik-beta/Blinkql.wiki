@@ -60,6 +60,7 @@ The values below come from the verified palette ([Design Language §4](Design-La
 ```css
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "shadcn/tailwind.css"; /* data-open, data-checked… variants the Base UI components use */
 @import "@fontsource-variable/atkinson-hyperlegible-next";
 @import "@fontsource-variable/atkinson-hyperlegible-mono";
 
@@ -224,6 +225,7 @@ The values below come from the verified palette ([Design Language §4](Design-La
 @theme inline {
   --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-heading: var(--font-sans); /* shadcn components use font-heading for titles */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -333,6 +335,7 @@ The values below come from the verified palette ([Design Language §4](Design-La
 - **`--accent` in shadcn/ui means the hover surface,** not a brand accent. Blinkql's signal blue is `--primary`.
 - **`--chrome` is Blinkql's own token** for the top bar, toolbars and grid header. shadcn's `--sidebar` tokens point at the same values, so the `Sidebar` component matches the rest of the chrome.
 - **Tailwind utilities come for free:** `bg-chrome`, `bg-selection`, `text-warning-text`, `bg-chart-6`, `text-syntax-keyword` and so on, through the `@theme inline` block.
+- **Two lines come from shadcn/ui, not the palette.** `@import "shadcn/tailwind.css"` defines the `data-open`, `data-closed`, `data-checked` and similar variants that the Base UI components style themselves with; without it, menus and popovers lose their open and closed states. `--font-heading` is the family shadcn components use for titles, pointed at the body font. The `shadcn` package that provides the import is installed by `shadcn init`.
 - **The font family names** (`"Atkinson Hyperlegible Next Variable"`) are the ones Fontsource registers. The `latin` subsets are 34 KB and 18 KB as WOFF2.
 
 ---
