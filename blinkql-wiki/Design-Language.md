@@ -141,7 +141,7 @@ The wordmark is **"blinkql" in lowercase Atkinson Hyperlegible Next at weight 72
 |---|---|
 | [`blinkql-wordmark-light.svg`](images/design/blinkql-wordmark-light.svg), [`-dark.svg`](images/design/blinkql-wordmark-dark.svg) | Top bar, docs, slides |
 | [`blinkql-wordmark-light-animated.svg`](images/design/blinkql-wordmark-light-animated.svg), [`-dark-animated.svg`](images/design/blinkql-wordmark-dark-animated.svg) | README and landing page. The lamp blinks five times, then stays lit. It stays still if the viewer has reduced motion turned on. |
-| [`blinkql-icon-light.svg`](images/design/blinkql-icon-light.svg), [`-dark.svg`](images/design/blinkql-icon-dark.svg) | Favicon, PWA icon, GitHub social card |
+| [`blinkql-icon.svg`](images/design/blinkql-icon.svg) | App icon, favicon, PWA icon and profile pictures: the lamp, lit, on a machine-grey panel. One icon serves both themes, because a lit lamp reads best on a dark panel and one icon is easier to recognise. |
 
 **Rules**
 
@@ -149,6 +149,7 @@ The wordmark is **"blinkql" in lowercase Atkinson Hyperlegible Next at weight 72
 - The letters always use `--foreground`. The lamp is signal blue, or a status colour when it's showing live engine state.
 - Never stretch, outline or re-letter the mark, and never put ⚡ next to it.
 - The SVGs are drawn from the font's outlines, so they don't depend on the font being installed.
+- **Production files** are in the repository's [`brand/`](https://github.com/Karthik-beta/Blinkql/tree/main/brand) folder: the favicon set (including tab icons for "needs attention" and "error"), PWA icons, the web manifest, link-preview and social images, a brand sheet and a slide template. Its README explains why each file exists.
 
 The ⚡ in the wiki's headings is a text shorthand from before this page existed. The product and the README use the wordmark.
 
@@ -743,6 +744,7 @@ The product *is* the marketing: Blinkql's strongest pitch is watching a 1.7 mill
 - **README header:** the animated wordmark, one line ("Queries in the blink of an eye"), then a light and dark screenshot pair using `<picture>`, so GitHub shows the one that matches the viewer's theme.
 - **Landing page (if built):** the hero is the working product with a sample factory file preloaded, not an illustration. The headline is set in Display with the lamp as its full stop, and the lamp blinks once when the sample query returns.
 - **Social preview card** (1280 × 640): the wordmark, the one-line pitch, and a cropped workbench showing the "rows in ms" readout.
+- **Profile banner** (1500 × 500), **brand sheet** and **slide template**: same rules. They use two quiet recurring elements: a field of unlit lamps, and a timing strip that spells *blinkql* in Morse code. All of them are in [`brand/`](https://github.com/Karthik-beta/Blinkql/tree/main/brand).
 - **Screenshot rules:** use realistic synthetic factory data, never lorem ipsum or real customer data. Always show the timing readout, and pair light with dark.
 - **Never** stock photos of people looking at dashboards, 3D renders or gradient blobs.
 
