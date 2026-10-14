@@ -484,7 +484,7 @@ No more than **two floating layers** at once. If you'd need a third, use a dialo
 | Setting | Choice | Why |
 |---|---|---|
 | Style | **Mira** | shadcn describes it as "Compact. Made for dense interfaces.", which is exactly what a data workbench is. Of the other seven styles, Nova is also compact (a tightened classic) and is the fallback. Rhea is compact but soft and rounded, from the Luma family. Lyra is boxy with mono fonts, the developer-console direction we didn't choose. Vega, Maia and Luma are roomier. Sera is editorial, with serif headings and uppercase tracking, both against the rules above. Compare Mira and Nova in shadcn/create with our tokens before committing. |
-| Component base | **Base UI** (recommended; see [§13](#13-open-decisions)) | Base UI has been shadcn's default since July 2026 and is recommended for new projects. Radix, currently listed in [Tech Stack](Tech-Stack), remains fully supported. Nothing is built yet, so the choice costs nothing now. |
+| Component base | **Base UI** ([ADR-009](Architecture-Decision-Records)) | Base UI has been shadcn's default since July 2026 and is recommended for new projects. Nothing was built yet, so choosing it cost nothing. Radix remains supported, but don't mix the two. |
 | Icons | **lucide** at 16 px with stroke 1.75 | Already in the stack. Stroke 1.75 matches the stem weight of 14 px Atkinson text; lucide's default of 2 looks heavy next to it. |
 | Fonts | Atkinson Hyperlegible Next and Mono | See §5 |
 | Radius | `0.375rem` (6 px) | See §6.4 |
@@ -520,7 +520,7 @@ There are exactly three exceptions, all required by the [Architecture](Architect
 | Remote URL | `Dialog`, `InputGroup`, `Field` | Explains CORS in the field description |
 | Empty states, first run | `Empty`, `Button`, `Item` | |
 | Errors | `Alert` (destructive) with actions | Persistent; never a toast |
-| Confirmations | `Toast` (Base UI) or `Sonner` (Radix) | Only for background confirmations such as "Query saved", with Undo |
+| Confirmations | `Toast` | Only for background confirmations such as "Query saved", with Undo |
 | Irreversible actions | `AlertDialog` | Only for deleting a file you chose to keep |
 | Progress on large imports | `Progress` | Shown only when progress can be measured (bytes read); otherwise the lamp |
 | Column statistics | `Popover`, `HoverCard`, `Table` (small) | |
@@ -752,11 +752,12 @@ The product *is* the marketing: Blinkql's strongest pitch is watching a 1.7 mill
 
 | Decision | Recommendation | When |
 |---|---|---|
-| Component base: Base UI, Radix or React Aria | **Base UI**: it's shadcn's default and recommended for new projects. React Aria is first-class too, with the most thorough accessibility and internationalisation; measure its bundle cost with size-limit before choosing it. Whichever is chosen, update [Tech Stack](Tech-Stack) and record an ADR. | M0 scaffold |
 | Typeface validation | Include at least one low-vision participant in the M3 usability check | M3 |
 | Projector check | View the chart palette on a real meeting-room projector | M3 |
 | Non-Latin data | Check fallback rendering for Devanagari, Tamil and CJK data | M4 |
 | ⚡ in the docs | Replace it with the wordmark in the README; keep it as shorthand in the wiki | Anytime |
+
+**Decided:** the component base is **Base UI** (2026-10-14, [ADR-009](Architecture-Decision-Records)).
 
 ---
 

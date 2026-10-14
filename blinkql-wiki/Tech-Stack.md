@@ -25,8 +25,9 @@ flowchart LR
 | SQL editor | **CodeMirror 6** with `@codemirror/lang-sql` | Lightweight and modular, with schema-aware autocomplete; see [ADR-005](Architecture-Decision-Records) |
 | Results grid | **TanStack Virtual**, evolving to a **custom canvas-rendered grid** | Only visible rows are rendered; the canvas grid is a planned performance milestone |
 | Charts | **Apache ECharts** (canvas renderer), plus **uPlot** for dense time series | Canvas rendering scales to large point counts where SVG struggles |
-| UI components | **shadcn/ui** (Radix UI primitives) + **Tailwind CSS** | Accessible primitives and a consistent design, with components owned in the repo |
+| UI components | **shadcn/ui** (**Base UI** primitives, *Mira* style) + **Tailwind CSS** v4 | Accessible primitives and a consistent design, with components owned in the repo. Base UI has been shadcn/ui's default since July 2026 and is its recommendation for new projects; see [ADR-009](Architecture-Decision-Records) and [Design Language](Design-Language) |
 | Icons | **lucide-react** | Consistent, tree-shakeable icon set |
+| Typography | **Atkinson Hyperlegible Next** and **Mono**, self-hosted via Fontsource | Built to tell similar characters apart (0/O, 1/l/I) in codes and IDs; no runtime font CDN. See [Design Language](Design-Language#5-typography) |
 | UI state | **Zustand** | Minimal, selector-based subscriptions. Large result data is deliberately kept *outside* React state; see [ADR-004](Architecture-Decision-Records) |
 | Local persistence | **OPFS** for data files, **IndexedDB** for saved queries, history and settings | Fast, origin-private storage that survives reloads |
 | Offline (planned) | **Service worker** via `vite-plugin-pwa` | Caches the app shell and engine for instant repeat loads and offline use |

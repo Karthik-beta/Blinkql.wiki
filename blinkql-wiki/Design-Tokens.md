@@ -27,13 +27,13 @@ These steps run once, at the Milestone 0 scaffold.
    | Option | Value |
    |---|---|
    | Framework | Vite |
-   | Component library | Base UI (see [Design Language §13](Design-Language#13-open-decisions)) |
+   | Component library | Base UI ([ADR-009](Architecture-Decision-Records)) |
    | Style | Mira (Nova as the fallback) |
    | Icon library | Lucide |
    | Base colour | Any. It's replaced in step 3. |
    | Radius | 0.375rem |
 
-   Running init directly also works: `pnpm dlx shadcn@latest init` picks Base UI by default, and adding `-b radix` picks Radix.
+   Running init directly also works: `pnpm dlx shadcn@latest init` picks Base UI by default. Don't pass `-b radix`, and don't install Radix packages alongside Base UI.
 
 2. **Install the fonts**, which are self-hosted with no runtime requests to a font CDN:
 
