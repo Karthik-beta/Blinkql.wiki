@@ -57,21 +57,20 @@ flowchart LR
 | Production | **Vercel** static hosting at [blinkql.vercel.app](https://blinkql.vercel.app), deployed from `main` |
 | Engine assets | DuckDB-wasm bundles are **self-hosted** (same origin, version-pinned, long-term cached) rather than loaded from a CDN; see [ADR-008](Architecture-Decision-Records) |
 
-Cross-origin isolation headers (required for `SharedArrayBuffer`, multithreading and precise memory measurement) are set in `vercel.json`:
+Response headers are set in [`vercel.json`](https://github.com/Karthik-beta/Blinkql/blob/main/vercel.json), the single source for production, previews and local development (Vite's dev and preview servers read the same file):
 
-```json
-{
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
-        { "key": "Cross-Origin-Embedder-Policy", "value": "require-corp" }
-      ]
-    }
-  ]
-}
-```
+| Header | Value | Why |
+|---|---|---|
+| `Cross-Origin-Opener-Policy` | `same-origin` | With COEP, makes the page cross-origin isolated: required for `SharedArrayBuffer`, multithreading and precise memory measurement |
+| `Cross-Origin-Embedder-Policy` | `require-corp` | `credentialless` would be more lenient, but Safari doesn't support it |
+| `Cross-Origin-Resource-Policy` | `same-origin` | Other sites can't embed Blinkql's files |
+| `Content-Security-Policy` | Scripts, styles, fonts, workers and connections from Blinkql's own origin only, plus `'wasm-unsafe-eval'` for WebAssembly; no plugins; can't be framed | See [Privacy & Security](Privacy-and-Security). Loosen it deliberately, in the PR that needs it (for example `connect-src` for remote queries) |
+| `X-Content-Type-Options` | `nosniff` | Browsers never guess a file's type |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` | Remote hosts see only the origin, never the full URL |
+| `Permissions-Policy` | Camera, microphone, location, payment, USB and Topics disabled | Blinkql uses none of them |
+| `Cache-Control` on `/assets/*` | `public, max-age=31536000, immutable` | Vite puts a content hash in these filenames, so they never change |
+
+The CSP is left out of `pnpm dev` only, because Vite's hot reload needs inline scripts. End-to-end tests run against the production build with every header, and each deploy fails if a header is missing (`scripts/verify-headers.ts`).
 
 ## Deliberately not in the stack
 

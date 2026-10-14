@@ -25,7 +25,7 @@ The latest two versions of **Chrome**, **Edge**, **Firefox** and **Safari** on d
 
 **Remote files.** The host must send **CORS** headers that allow Blinkql's origin. For efficient Parquet reads it must also support **HTTP range requests**. Most object stores support both, but CORS usually has to be enabled on the bucket.
 
-**Cross-origin isolation side effects.** COOP/COEP headers mean cross-origin resources embedded in the page must explicitly allow it. This affects embedding Blinkql inside other sites or embedding third-party content inside Blinkql.
+**Cross-origin isolation side effects.** COOP/COEP headers mean cross-origin resources embedded in the page must explicitly allow it. This affects embedding third-party content inside Blinkql. Blinkql itself can't be embedded in other sites: its Content Security Policy sets `frame-ancestors 'none'`.
 
 **Storage.** Private browsing modes may restrict or clear persistent storage. Browsers can also evict site data under storage pressure unless persistence is granted, and Blinkql will request persistent storage (`navigator.storage.persist()`) when you choose to keep datasets.
 
