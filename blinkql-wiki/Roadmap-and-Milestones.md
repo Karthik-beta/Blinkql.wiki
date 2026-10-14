@@ -20,8 +20,9 @@ flowchart LR
 - Vercel production and preview deployments, with cross-origin isolation headers
 - Benchmark harness skeleton and deterministic dataset generator
 - Issue and PR templates, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`
+- Landing page that says what Blinkql is, says plainly that it's a work in progress, and invites contributors, designed to the [Design Language](Design-Language#12-marketing-surfaces) ([#72](https://github.com/Karthik-beta/Blinkql/issues/72))
 
-**Exit criteria:** CI green on `main`; app shell live at blinkql.vercel.app; `pnpm bench` runs end to end on a stub scenario.
+**Exit criteria:** CI green on `main`; app shell live at blinkql.vercel.app; landing page live, showing work-in-progress status and inviting contributors; `pnpm bench` runs end to end on a stub scenario.
 
 ## M1: Core query loop (intentionally naive) 🔜
 
