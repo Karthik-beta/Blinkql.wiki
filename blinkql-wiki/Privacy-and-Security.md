@@ -18,7 +18,7 @@
 
 - **Loading the app:** HTML, JavaScript, CSS and the DuckDB WebAssembly engine, served from Blinkql's static host.
 - **Remote queries:** requests to URLs *you* entered.
-- **Engine extensions:** some optional DuckDB features download an extension from the official DuckDB extension repository the first time they're used. This downloads code to your browser; nothing is uploaded.
+- **Engine extensions:** some DuckDB features, including the Parquet and JSON readers, are extensions that load the first time they're used. Blinkql serves them from its own origin, pinned to one version and checked against published checksums when the app is built; your browser never contacts DuckDB's extension repository. This downloads code to your browser; nothing is uploaded.
 - **Analytics:** Blinkql collects no telemetry about your files, queries or results. If anonymous page-view analytics are ever added, they will be cookieless and aggregate-only, and will be documented on this page first.
 
 You can verify all of this in your browser's DevTools, under the Network tab.
@@ -27,7 +27,7 @@ You can verify all of this in your browser's DevTools, under the Network tab.
 
 - **Content Security Policy** restricting scripts to Blinkql's own origin, plus `'wasm-unsafe-eval'`, which browsers require to run WebAssembly
 - **Cross-origin isolation** (COOP/COEP) headers
-- **Self-hosted, version-pinned engine assets**, with no third-party CDN at runtime
+- **Self-hosted, version-pinned engine assets and extensions**, checksum-verified at build time, with no third-party CDN or extension repository at runtime
 - **Lockfile-pinned dependencies** with automated vulnerability alerts (Dependabot)
 - **Sandboxed execution:** SQL runs inside your own browser and can only access data you loaded or URLs you provided
 

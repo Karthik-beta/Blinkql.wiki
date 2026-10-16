@@ -106,14 +106,18 @@ Significant technical decisions are recorded here so contributors can see not on
 
 ## ADR-008: Self-host the DuckDB-wasm assets
 
-**Context.** DuckDB-wasm can load its WebAssembly and worker files from a public CDN.
+**Context.** DuckDB-wasm can load its WebAssembly and worker files from a public CDN. It also loads some features on first use as *extensions*, by default from `extensions.duckdb.org`. The browser build doesn't include Parquet or JSON support, so reading either format triggers one of these downloads.
 
-**Decision.** Serve these files from Blinkql's own origin, version-pinned and cached with long-term immutable headers.
+**Decision.** Serve these files from Blinkql's own origin, version-pinned and cached with long-term immutable headers. This covers the engine bundles and every extension Blinkql uses (currently `parquet` and `json`):
+- The engine bundles come from the exact `@duckdb/duckdb-wasm` version pinned in `package.json`. Vite emits them under `/assets/` with content-hashed names.
+- The extensions are pinned to one DuckDB version, with a SHA-256 checksum per file, in [`src/engine/extensions.ts`](https://github.com/Karthik-beta/Blinkql/blob/main/src/engine/extensions.ts). The build downloads them, rejects any file whose checksum doesn't match, and serves them under `/duckdb-extensions/<version>/`. The engine points DuckDB's `custom_extension_repository` setting at that path.
 
 **Consequences.**
 - ➕ Works cleanly under cross-origin isolation (COEP) and a strict Content Security Policy.
-- ➕ No runtime dependency on a third-party CDN; full control over caching and versions.
+- ➕ No runtime dependency on a third-party CDN or extension repository; full control over caching and versions.
 - ➖ The engine files count toward Blinkql's own hosting bandwidth.
+- ➖ Builds need network access to `extensions.duckdb.org` (files are cached in `node_modules/.cache` afterwards).
+- ➖ Extensions only load into the DuckDB version they were built for. Upgrading `@duckdb/duckdb-wasm` therefore also means updating the version and checksums in `extensions.ts`. Until then the engine refuses to start, so the mismatch fails CI instead of breaking Parquet quietly.
 
 ---
 

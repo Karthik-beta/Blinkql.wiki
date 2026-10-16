@@ -60,8 +60,10 @@ sequenceDiagram
 
 ## Data ingestion
 
-- **Local files** are registered with the engine by file handle, so DuckDB-wasm reads them directly instead of copying the whole file into JavaScript memory first.
-- **Format detection**: DuckDB's CSV sniffer detects delimiter, header and column types; users can override any of them.
+- **Local files** are registered with the engine by file handle, so DuckDB-wasm reads them directly instead of copying the whole file into JavaScript memory first. Drop them anywhere on the workbench or use **Import files**.
+- **One view per file**, named after the file: `Machine Events.csv` becomes `machine_events`. Names that clash get a numeric suffix (`_2`), and names that would start with a digit get a `t_` prefix. Creating the view reads the schema, so an unreadable file fails at import rather than at the first query.
+- **Formats**: CSV and TSV, Parquet, JSON (an array, or one object per line) and JSON Lines (`.jsonl`, `.ndjson`). Parquet and JSON support are DuckDB extensions, served from Blinkql's own origin ([ADR-008](Architecture-Decision-Records)).
+- **Format detection**: DuckDB's CSV sniffer detects delimiter, header and column types. Overriding its choices is planned.
 - **Remote files** are queried by URL. For Parquet, only the footer and the byte ranges needed by the query are fetched.
 - **Persistence (planned)**: imported datasets can be kept in OPFS, optionally converted to Parquet, so reopening the app doesn't require importing again.
 
