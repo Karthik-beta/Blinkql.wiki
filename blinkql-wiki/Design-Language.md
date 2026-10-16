@@ -367,11 +367,12 @@ Atkinson wins on the criterion that matters most here, telling characters apart,
 
 ### 5.3 Scale
 
-The scale uses the traditional steps from Robert Bringhurst's *The Elements of Typographic Style* (…11, 12, 14, 16, 18, 24, 36, 48…). The app uses the small end; the large sizes are for empty states and the landing page.
+The scale uses the traditional steps from Robert Bringhurst's *The Elements of Typographic Style* (…11, 12, 14, 16, 18, 24, 36, 48, 60…). The app uses the small end; the large sizes are for empty states and the landing page.
 
 | Step | Size / line height | Weight | Use |
 |---|---|---|---|
-| Display | 48 / 52 | 700 | Empty states, landing hero |
+| Hero | 60 / 64 | 700 | The landing page headline only, from 1024 px wide |
+| Display | 48 / 52 | 700 | Empty states, landing hero below 1024 px |
 | Title | 36 / 42 | 700 | Landing sections, onboarding |
 | Heading | 24 / 30 | 600 | Dialog and page headings |
 | Subheading | 18 / 26 | 600 | Chart titles, panel headings |
@@ -381,6 +382,7 @@ The scale uses the traditional steps from Robert Bringhurst's *The Elements of T
 | Micro | 11 / 14 | 400 | Column type names and chart axis ticks only |
 
 - **Why a 14 px body:** Atkinson's x-height is 0.496 em, smaller than IBM Plex Sans (0.516) and Archivo (0.526). At 14 px it reads comfortably on a 1366×768 laptop, so 12 px is kept for secondary information and 11 px for single words.
+- **Why a Hero step:** on a wide screen, a 48 px landing headline is barely larger than the 36 px section titles beneath it, so the page has no clear top. Hero is the next step of the same scale, kept to one line of one page so the app's hierarchy is unchanged. Below 1024 px the headline drops to Display, then to Title on phones. Large sizes get slightly tighter tracking, -0.01 em at Display and -0.015 em at Hero, because Atkinson's spacing is tuned for reading sizes.
 - **Three weights only:** 400, 600 and 700. Fewer weights give a clearer hierarchy and less to download, even with a variable font.
 - **Line length:** running text, such as descriptions, dialogs and error details, stays within 72 characters (`max-width: 72ch`).
 
@@ -742,7 +744,7 @@ Design-side commitments for goal **G6** and WCAG 2.2 AA on core flows:
 The product *is* the marketing: Blinkql's strongest pitch is watching a 1.7 million row file answer in milliseconds.
 
 - **README header:** the animated wordmark, one line ("Queries in the blink of an eye"), then a light and dark screenshot pair using `<picture>`, so GitHub shows the one that matches the viewer's theme.
-- **Landing page** (M0, [#72](https://github.com/Karthik-beta/Blinkql/issues/72)): the hero is the working product with a sample factory file preloaded, not an illustration. The headline is set in Display with the lamp as its full stop, and the lamp blinks once when the sample query returns. Until the engine arrives in M1, the hero is a replay of the workbench built with the real tokens, labelled as a preview, and the page says plainly that Blinkql is a work in progress and invites contributors. The replay is the page's one motion sequence; nothing else moves on its own.
+- **Landing page** (M0, [#72](https://github.com/Karthik-beta/Blinkql/issues/72)): the hero is the working product with a sample factory file preloaded, not an illustration. The headline is set in Hero (Display on smaller screens) with the lamp as its full stop, and the lamp blinks once when the sample query returns. Until the engine arrives in M1, the hero is a replay of the workbench built with the real tokens, labelled as a preview, and the page says plainly that Blinkql is a work in progress and invites contributors. The replay is the page's one motion sequence; nothing else moves on its own.
 - **Social preview card** (1280 × 640): the wordmark, the one-line pitch, and a cropped workbench showing the "rows in ms" readout.
 - **Profile banner** (1500 × 500), **brand sheet** and **slide template**: same rules. They use two quiet recurring elements: a field of unlit lamps, and a timing strip that spells *blinkql* in Morse code. All of them are in [`brand/`](https://github.com/Karthik-beta/Blinkql/tree/main/brand).
 - **Screenshot rules:** use realistic synthetic factory data, never lorem ipsum or real customer data. Always show the timing readout, and pair light with dark.
