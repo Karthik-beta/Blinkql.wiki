@@ -10,7 +10,7 @@ flowchart LR
   M3 --> M4["M4<br/>Big files & persistence"] --> M5["M5<br/>Operations pack"] --> M6["M6<br/>Perf pass II"] --> M7["M7<br/>v1.0"]
 ```
 
-## M0: Foundations 🛠️
+## M0: Foundations ✅
 
 *Goal: a solid base so every later change is fast, safe and measurable.*
 
@@ -24,7 +24,7 @@ flowchart LR
 
 **Exit criteria:** CI green on `main`; app shell live at blinkql.vercel.app; landing page live, showing work-in-progress status and inviting contributors; `pnpm bench` runs end to end on a stub scenario.
 
-## M1: Core query loop (intentionally naive) 🔜
+## M1: Core query loop (intentionally naive) ✅
 
 *Goal: a working workbench, and an honest baseline.*
 
@@ -35,7 +35,7 @@ flowchart LR
 
 **Exit criteria:** a 1M-row file queried end to end; **baseline benchmark (P-01) published**.
 
-## M2: Performance pass I, never block the UI 🔜
+## M2: Performance pass I, never block the UI 🛠️
 
 - Results kept as Arrow, with lazy cell reads (no row-object conversion)
 - Results stored outside React state
