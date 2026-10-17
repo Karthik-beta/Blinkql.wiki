@@ -33,7 +33,7 @@ Results are always reported with the environment they came from.
 
 | Profile | Hardware | OS | Browser |
 |---|---|---|---|
-| Reference laptop | *to be recorded with the baseline* | | |
+| Reference laptop | Lenovo ThinkPad (20LS): Intel Core i5-8250U (4 cores / 8 threads), 24 GB | Windows 11 Pro | Chromium (Playwright's pinned build) |
 | Throttled (low-end simulation) | Reference laptop with 4× CPU slowdown via the Chrome DevTools Protocol | | |
 | Community runs | Submitted by contributors; see below | | |
 
@@ -76,7 +76,7 @@ Each experiment gets an ID, a hypothesis and a published result.
 
 | ID | Experiment | Hypothesis | Status |
 |---|---|---|---|
-| P-01 | **Baseline**: results converted to row objects, stored in React state, rendered as a plain table | Establishes the "before" | 🔜 Planned |
+| P-01 | **Baseline**: results converted to row objects, stored in React state, rendered as a plain table | Establishes the "before" | ✅ [Published](P-01-Baseline) |
 | P-02 | Keep results as Arrow; read cell values lazily from columnar vectors | Removes conversion time and cuts memory | 🔜 Planned |
 | P-03 | Move results out of React state; components subscribe to slices | Eliminates large re-renders | 🔜 Planned |
 | P-04 | Virtualized grid (TanStack Virtual) | Constant render cost regardless of row count | 🔜 Planned |
