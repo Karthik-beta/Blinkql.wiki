@@ -63,7 +63,7 @@ From `performance.measureUserAgentSpecificMemory()`, median. The engine worker i
 
 ## Findings
 
-1. **The conversion is gone.** Preparing 10,000 rows took 43–182 ms and now takes under 1 ms. On wide results that was a 140–180 ms block of main-thread work, more than three times M2's 50 ms limit for any single task. Reading 10,000 rows no longer costs anything up front.
+1. **The conversion is gone.** Preparing 10,000 rows took 43–182 ms and now takes under 1 ms. On wide results that was a 140–180 ms block of main-thread work, about three times M2's 50 ms limit for any single task. Reading 10,000 rows no longer costs anything up front.
 2. **Render time didn't change.** Medians move by 0–2%, within run-to-run noise. Reading and formatting the cells still happens for every cell, just later, and it was never the expensive part. React rendering and the layout of every cell dominate: 80,000 `<td>` elements for a narrow result and 500,000 for a wide one. P-03 (#21) and P-04 (#22) target that.
 3. **Memory falls by the size of the row objects, and no more.** The row objects for a wide 10,000-row result were about 9 MB, and a narrow result's about 1 MB. The other ~220 MB that a wide result adds is the DOM. That only shrinks when fewer rows are in the DOM (P-04).
 4. **The p95 render for S narrow Parquet (5,275 ms) comes from a slow stretch.** Three consecutive iterations took 4.5, 5.9 and 3.5 s. The other seven took 2.7–3.2 s, the median is unaffected, and no other scenario shows it. Treat it as noise unless it comes back in later runs.
