@@ -55,7 +55,7 @@ flowchart LR
 
 **Exit criteria:** in a usability check with 3–5 people, someone who doesn't write SQL can profile a file and build a chart in under a minute.
 
-## M4: Big files & persistence 🛠️
+## M4: Big files & persistence ✅
 
 - OPFS persistence: reopen previously imported datasets instantly
 - Optional CSV → Parquet conversion on import
@@ -64,7 +64,7 @@ flowchart LR
 
 **Exit criteria:** previous datasets available immediately after a reload; a remote Parquet schema inspected without a full download.
 
-## M5: Operations analytics pack 🔜
+## M5: Operations analytics pack 🛠️
 
 - Synthetic manufacturing sample datasets: telemetry, breakdowns, shifts, quality
 - Templates: OEE, downtime Pareto, MTTR/MTBF, shift-aware reporting (including night shifts across midnight), two-file reconciliation, data-quality checks for import files

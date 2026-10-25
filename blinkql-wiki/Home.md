@@ -36,11 +36,11 @@ Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Posi
 | SQL editor with schema-aware autocomplete | ✅ Shipped |
 | Schema browser and one-click data profiling | ✅ Shipped |
 | Virtualized results grid for millions of rows | ✅ Shipped |
-| Query remote Parquet over HTTP (range requests) | 🛠️ In progress |
+| Query remote Parquet over HTTP (range requests) | ✅ Shipped |
 | Charts: bar, line, scatter, histogram, Pareto | ✅ Shipped |
 | Query cancellation and query history | ✅ Shipped |
-| Local persistence (OPFS): reopen datasets without re-importing | 🛠️ In progress |
-| Operations analytics pack: OEE, downtime, shifts, reconciliation | 🔜 Planned |
+| Local persistence (OPFS): reopen datasets without re-importing | ✅ Shipped |
+| Operations analytics pack: OEE, downtime, shifts, reconciliation | 🛠️ In progress |
 | Export results as CSV, Parquet or PNG | ✅ Shipped |
 | Shareable query links (the query is shared, the data never is) | 🔜 Planned |
 | Offline support (PWA) | 🔜 Planned |
