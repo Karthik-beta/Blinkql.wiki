@@ -35,7 +35,7 @@ flowchart LR
 
 **Exit criteria:** a 1M-row file queried end to end; **baseline benchmark (P-01) published**.
 
-## M2: Performance pass I, never block the UI 🛠️
+## M2: Performance pass I, never block the UI ✅
 
 - Results kept as Arrow, with lazy cell reads (no row-object conversion)
 - Results stored outside React state
@@ -45,7 +45,7 @@ flowchart LR
 
 **Exit criteria:** no main-thread task over 50 ms during queries; write-ups P-02 to P-06 published.
 
-## M3: Explore & visualize 🔜
+## M3: Explore & visualize 🛠️
 
 - Schema browser with column types and statistics; one-click profiling (`SUMMARIZE`)
 - Schema-aware autocomplete

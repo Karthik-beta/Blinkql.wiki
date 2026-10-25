@@ -32,13 +32,13 @@ Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Posi
 
 | Feature | Status |
 |---|---|
-| Drag-and-drop CSV, Parquet and JSON import | 🔜 Planned |
+| Drag-and-drop CSV, Parquet and JSON import | ✅ Shipped |
 | SQL editor with schema-aware autocomplete | 🔜 Planned |
 | Schema browser and one-click data profiling | 🔜 Planned |
-| Virtualized results grid for millions of rows | 🔜 Planned |
+| Virtualized results grid for millions of rows | ✅ Shipped |
 | Query remote Parquet over HTTP (range requests) | 🔜 Planned |
 | Charts: bar, line, scatter, histogram, Pareto | 🔜 Planned |
-| Query cancellation and query history | 🔜 Planned |
+| Query cancellation and query history | 🛠️ In progress |
 | Local persistence (OPFS): reopen datasets without re-importing | 🔜 Planned |
 | Operations analytics pack: OEE, downtime, shifts, reconciliation | 🔜 Planned |
 | Export results as CSV, Parquet or PNG | 🔜 Planned |

@@ -81,7 +81,7 @@ Each experiment gets an ID, a hypothesis and a published result.
 | P-03 | Move results out of React state; components subscribe to slices | Eliminates large re-renders | ✅ [Published](P-03-Result-Store) |
 | P-04 | Virtualized grid (TanStack Virtual) | Constant render cost regardless of row count | ✅ [Published](P-04-Virtualized-Grid) |
 | P-05 | Stream record batches; render the first rows before the full result arrives | Faster time to first rows on large results | ✅ [Published](P-05-Streaming-Batches) |
-| P-06 | Query cancellation and superseded-query handling | No wasted work when users re-run quickly | 🔜 Planned |
+| P-06 | Query cancellation and superseded-query handling | No wasted work when users re-run quickly | ✅ [Published](P-06-Query-Cancellation) |
 | P-07 | Lazy-load and cache the engine (self-hosted, immutable caching, service worker) | Faster cold and warm start | 🔜 Planned |
 | P-08 | Single-threaded vs multithreaded engine bundle | Faster large scans and aggregations on multi-core machines | 🔜 Planned |
 | P-09 | Convert CSV to Parquet on import (stored in OPFS) | Much faster repeat queries | 🔜 Planned |
