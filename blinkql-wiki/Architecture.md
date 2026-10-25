@@ -65,7 +65,7 @@ sequenceDiagram
 - **Formats**: CSV and TSV, Parquet, JSON (an array, or one object per line) and JSON Lines (`.jsonl`, `.ndjson`). Parquet and JSON support are DuckDB extensions, served from Blinkql's own origin ([ADR-008](Architecture-Decision-Records)).
 - **Format detection**: DuckDB's CSV sniffer detects delimiter, header and column types. Overriding its choices is planned.
 - **Remote files** are queried by URL. For Parquet, only the footer and the byte ranges needed by the query are fetched.
-- **Persistence**: each imported local file is copied to OPFS in the background and imported again under the same name on the next visit ([ADR-011](Architecture-Decision-Records)). Optional conversion of CSV to Parquet is planned.
+- **Persistence**: each imported local file is copied to OPFS in the background and imported again under the same name on the next visit ([ADR-011](Architecture-Decision-Records)). A CSV table can be converted to Parquet, which replaces its kept copy ([P-09](P-09-CSV-to-Parquet)).
 
 ## Rendering results
 
