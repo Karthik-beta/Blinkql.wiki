@@ -45,7 +45,7 @@ flowchart LR
 
 **Exit criteria:** no main-thread task over 50 ms during queries; write-ups P-02 to P-06 published.
 
-## M3: Explore & visualize 🛠️
+## M3: Explore & visualize ✅
 
 - Schema browser with column types and statistics; one-click profiling (`SUMMARIZE`)
 - Schema-aware autocomplete
@@ -55,7 +55,7 @@ flowchart LR
 
 **Exit criteria:** in a usability check with 3–5 people, someone who doesn't write SQL can profile a file and build a chart in under a minute.
 
-## M4: Big files & persistence 🔜
+## M4: Big files & persistence 🛠️
 
 - OPFS persistence: reopen previously imported datasets instantly
 - Optional CSV → Parquet conversion on import

@@ -33,15 +33,15 @@ Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Posi
 | Feature | Status |
 |---|---|
 | Drag-and-drop CSV, Parquet and JSON import | ✅ Shipped |
-| SQL editor with schema-aware autocomplete | 🔜 Planned |
-| Schema browser and one-click data profiling | 🔜 Planned |
+| SQL editor with schema-aware autocomplete | ✅ Shipped |
+| Schema browser and one-click data profiling | ✅ Shipped |
 | Virtualized results grid for millions of rows | ✅ Shipped |
-| Query remote Parquet over HTTP (range requests) | 🔜 Planned |
-| Charts: bar, line, scatter, histogram, Pareto | 🔜 Planned |
-| Query cancellation and query history | 🛠️ In progress |
-| Local persistence (OPFS): reopen datasets without re-importing | 🔜 Planned |
+| Query remote Parquet over HTTP (range requests) | 🛠️ In progress |
+| Charts: bar, line, scatter, histogram, Pareto | ✅ Shipped |
+| Query cancellation and query history | ✅ Shipped |
+| Local persistence (OPFS): reopen datasets without re-importing | 🛠️ In progress |
 | Operations analytics pack: OEE, downtime, shifts, reconciliation | 🔜 Planned |
-| Export results as CSV, Parquet or PNG | 🔜 Planned |
+| Export results as CSV, Parquet or PNG | ✅ Shipped |
 | Shareable query links (the query is shared, the data never is) | 🔜 Planned |
 | Offline support (PWA) | 🔜 Planned |
 
