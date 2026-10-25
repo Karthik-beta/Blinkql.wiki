@@ -85,7 +85,7 @@ Each experiment gets an ID, a hypothesis and a published result.
 | P-07 | Lazy-load and cache the engine (self-hosted, immutable caching, service worker) | Faster cold and warm start | 🔜 Planned |
 | P-08 | Single-threaded vs multithreaded engine bundle | Faster large scans and aggregations on multi-core machines | 🔜 Planned |
 | P-09 | Convert CSV to Parquet on import (stored in OPFS) | Much faster repeat queries | 🔜 Planned |
-| P-10 | SQL-side downsampling for charts vs client-side | Smooth charts on million-point series | 🔜 Planned |
+| P-10 | SQL-side downsampling for charts vs client-side | Smooth charts on million-point series | ✅ [Published](P-10-Chart-Downsampling) |
 | P-11 | Canvas-rendered grid vs DOM virtualization | Higher scroll frame rate on wide tables | 🔜 Planned |
 | P-12 | Code-split the editor and chart libraries | Smaller initial bundle, faster first paint | 🔜 Planned |
 
