@@ -27,7 +27,7 @@ The latest two versions of **Chrome**, **Edge**, **Firefox** and **Safari** on d
 
 **Cross-origin isolation side effects.** COOP/COEP headers mean cross-origin resources embedded in the page must explicitly allow it. This affects embedding third-party content inside Blinkql. Blinkql itself can't be embedded in other sites: its Content Security Policy sets `frame-ancestors 'none'`.
 
-**Storage.** Private browsing modes may restrict or clear persistent storage. Browsers can also evict site data under storage pressure unless persistence is granted, and Blinkql will request persistent storage (`navigator.storage.persist()`) when you choose to keep datasets.
+**Storage.** Private browsing modes may restrict or clear persistent storage. Browsers can also evict site data under storage pressure unless persistence is granted, and Blinkql requests persistent storage (`navigator.storage.persist()`) the first time it keeps an imported file. Where files can't be kept (no OPFS, a private window, or a full quota), tables work for the visit and a notice says they will be gone after a reload.
 
 ## Tips for large files
 

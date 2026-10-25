@@ -11,7 +11,7 @@
 | Local files you open | Read directly by your browser into the in-browser engine. Never sent over the network. |
 | Remote files (by URL) | Fetched by your browser straight from the host you entered. Blinkql has no servers in the path. |
 | Saved queries, history, settings | Stored locally in your browser (IndexedDB). Clearing site data removes them. |
-| Persisted datasets (planned) | Stored in your browser's Origin Private File System, accessible only to Blinkql in your browser profile. |
+| Imported files | A copy is kept in your browser's Origin Private File System, accessible only to Blinkql in your browser profile, so the tables come back after a reload. **Forget** on a table deletes its copy; clearing site data removes them all. Remote files are not copied. |
 | Shareable links (planned) | Contain SQL text and chart settings only, never data. ⚠️ If your SQL contains literal values (for example `WHERE employee_id = 'E1042'`), those values are part of the link. |
 
 ## Network activity you might see

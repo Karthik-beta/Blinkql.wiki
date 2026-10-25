@@ -14,6 +14,7 @@ Significant technical decisions are recorded here so contributors can see not on
 | ADR-008 | Self-host the DuckDB-wasm assets | Accepted |
 | ADR-009 | Compose shadcn/ui components on Base UI; keep every visual value in one token file | Accepted |
 | ADR-010 | Biome for linting and formatting instead of ESLint + Prettier | Accepted |
+| ADR-011 | Keep imported files in OPFS by default | Accepted |
 
 ---
 
@@ -156,6 +157,24 @@ Significant technical decisions are recorded here so contributors can see not on
 - ➕ Includes the React hooks rules (`useExhaustiveDependencies`, `useHookAtTopLevel`) and Tailwind CSS directive parsing.
 - ➖ Fewer plugins than ESLint. Rules that only exist as ESLint plugins (for example `eslint-plugin-jsx-a11y`'s full set) aren't available, though Biome covers most accessibility rules.
 - ➖ Contributors used to Prettier may see small formatting differences.
+
+---
+
+## ADR-011: Keep imported files in OPFS by default
+
+**Context.** Imported files lived only as long as the page, so every reload meant importing them again. Browsers offer the Origin Private File System (OPFS): per-origin storage on the device that suits large files, can be written as a stream, and is never uploaded.
+
+**Decision.** Keep a copy of every imported local file in OPFS by default (`datasets/<table name>`, plus a `manifest.json` with each table's name, original file name, format, size and save time). The copy is written in the background after the table appears. On start-up the stored files are imported again under their old table names. Each table has a **Forget** action that drops it and deletes its copy. The first save asks for persistent storage (`navigator.storage.persist()`). Remote files are not copied. See [#37](https://github.com/Karthik-beta/Blinkql/issues/37).
+
+**Alternatives considered.**
+- *Opt-in per table ("Keep"):* more cautious with on-device copies, but one more click for every file, and forgotten clicks look like lost data after a reload.
+- *IndexedDB blobs:* works everywhere, but large files are slower to write and can't be streamed to disk as simply.
+
+**Consequences.**
+- ➕ Tables are back immediately after a reload, with no re-import.
+- ➖ Copies of user data stay on the device until forgotten or until site data is cleared. They are never synced or sent anywhere, but anyone using the same browser profile can see them.
+- ➖ Copies count against the storage quota, and without persistence the browser may evict them under pressure. A failed save never blocks the import; the table works for the visit and a notice says so, and evicted files are dropped from the manifest on start-up.
+- ➖ Private windows and some browsers (including Playwright's WebKit) can't keep files, so there tables last only for the visit.
 
 ---
 
