@@ -88,6 +88,7 @@ Each experiment gets an ID, a hypothesis and a published result.
 | P-10 | SQL-side downsampling for charts vs client-side | Smooth charts on million-point series | ✅ [Published](P-10-Chart-Downsampling) |
 | P-11 | Canvas-rendered grid vs DOM virtualization | Higher scroll frame rate on wide tables | ✅ [Published](P-11-Canvas-Grid) (not adopted) |
 | P-12 | Code-split the editor and chart libraries | Smaller initial bundle, faster first paint | ✅ [Published](P-12-Code-Splitting) |
+| P-13 | Cache the compiled engine and start it alongside the app shell ([#157](https://github.com/Karthik-beta/Blinkql/issues/157)) | Warm engine-ready under 1 s | 🔜 Planned |
 
 ## Write-up template
 
