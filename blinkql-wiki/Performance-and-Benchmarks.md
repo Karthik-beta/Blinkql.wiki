@@ -19,13 +19,15 @@ Initial targets, to be revised once the baseline is measured.
 | Interaction to Next Paint | ≤ 200 ms | `web-vitals` during end-to-end runs |
 | Cumulative Layout Shift | ≤ 0.1 | Lighthouse CI |
 | Engine ready, cold (nothing cached) | ≤ 4 s | User Timing marks |
-| Engine ready, warm (cached) | ≤ 1 s | User Timing marks |
+| Engine ready, warm (cached) | ≤ 1.5 s | User Timing marks |
 | Main-thread long tasks while a query runs | none over 50 ms | Long Tasks API (`PerformanceObserver`) |
 | First rows rendered after the engine returns | ≤ 100 ms | User Timing marks |
 | Scrolling a 1M-row result | sustained 60 fps | `requestAnimationFrame` frame-time sampling |
 | Initial JavaScript, excluding WebAssembly | ≤ 250 KB gzipped | size-limit |
 
 The LCP, INP and CLS targets match Google's "good" Core Web Vitals thresholds.
+
+The warm engine-ready target was 1 s until M6. [P-07](P-07-Lazy-Cached-Engine) and [P-13](P-13-Engine-Start-Steps) showed that a warm start downloads nothing and that most of the rest is instantiating the WebAssembly module and initialising DuckDB, which no cache removes. On the reference laptop that costs about 1.3–1.4 s, so the target is now 1.5 s.
 
 ## Reference environments
 
@@ -88,7 +90,7 @@ Each experiment gets an ID, a hypothesis and a published result.
 | P-10 | SQL-side downsampling for charts vs client-side | Smooth charts on million-point series | ✅ [Published](P-10-Chart-Downsampling) |
 | P-11 | Canvas-rendered grid vs DOM virtualization | Higher scroll frame rate on wide tables | ✅ [Published](P-11-Canvas-Grid) (not adopted) |
 | P-12 | Code-split the editor and chart libraries | Smaller initial bundle, faster first paint | ✅ [Published](P-12-Code-Splitting) |
-| P-13 | Cache the compiled engine and start it alongside the app shell ([#157](https://github.com/Karthik-beta/Blinkql/issues/157)) | Warm engine-ready under 1 s | 🔜 Planned |
+| P-13 | Cache the compiled engine and start it alongside the app shell ([#157](https://github.com/Karthik-beta/Blinkql/issues/157)) | Warm engine-ready under 1 s | ✅ [Published](P-13-Engine-Start-Steps) |
 
 ## Write-up template
 

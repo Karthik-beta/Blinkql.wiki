@@ -40,7 +40,7 @@ Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Posi
 | Charts: bar, line, scatter, histogram, Pareto | ✅ Shipped |
 | Query cancellation and query history | ✅ Shipped |
 | Local persistence (OPFS): reopen datasets without re-importing | ✅ Shipped |
-| Operations analytics pack: OEE, downtime, shifts, reconciliation | 🛠️ In progress |
+| Operations analytics pack: OEE, downtime, shifts, reconciliation | ✅ Shipped |
 | Export results as CSV, Parquet or PNG | ✅ Shipped |
 | Shareable query links (the query is shared, the data never is) | 🔜 Planned |
 | Offline support (PWA) | ✅ Shipped |

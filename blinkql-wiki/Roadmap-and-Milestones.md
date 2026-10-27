@@ -64,7 +64,7 @@ flowchart LR
 
 **Exit criteria:** previous datasets available immediately after a reload; a remote Parquet schema inspected without a full download.
 
-## M5: Operations analytics pack 🛠️
+## M5: Operations analytics pack ✅
 
 - Synthetic manufacturing sample datasets: telemetry, breakdowns, shifts, quality
 - Templates: OEE, downtime Pareto, MTTR/MTBF, shift-aware reporting (including night shifts across midnight), two-file reconciliation, data-quality checks for import files
@@ -72,7 +72,7 @@ flowchart LR
 
 **Exit criteria:** every template runs on the sample data and on a user file with mapped columns.
 
-## M6: Performance pass II, cold start & rendering 🛠️
+## M6: Performance pass II, cold start & rendering ✅
 
 - Lazy engine loading after the app shell; self-hosted engine with long-term caching
 - Service worker caching and offline mode (PWA)
@@ -83,7 +83,7 @@ flowchart LR
 
 **Exit criteria:** all [performance budgets](Performance-and-Benchmarks#performance-budgets) met; CI fails on budget regression.
 
-## M7: v1.0 🔜
+## M7: v1.0 🛠️
 
 - Accessibility pass: keyboard-only flows, screen-reader labels, axe-clean core flows
 - Keyboard shortcuts and a command palette
