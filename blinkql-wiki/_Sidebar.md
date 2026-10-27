@@ -1,5 +1,5 @@
 ### ⚡ Blinkql
-[Home](Home) · [Live app](https://blinkql.vercel.app)
+[Home](Home) · [Live app](https://blinkql.karthik.nz)
 
 **Project**
 - [Vision & Motivation](Vision-and-Motivation)

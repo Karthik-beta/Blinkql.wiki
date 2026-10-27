@@ -8,7 +8,7 @@ Powered by [DuckDB-wasm](https://github.com/duckdb/duckdb-wasm) and [Apache Arro
 
 | | |
 |---|---|
-| 🌐 **Live app** | [blinkql.vercel.app](https://blinkql.vercel.app) |
+| 🌐 **Live app** | [blinkql.karthik.nz](https://blinkql.karthik.nz) |
 | 📦 **Source** | [github.com/Karthik-beta/Blinkql](https://github.com/Karthik-beta/Blinkql) |
 | 📄 **License** | MIT |
 | 🚧 **Status** | Early development. See the [Roadmap](Roadmap-and-Milestones) |
