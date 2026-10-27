@@ -103,6 +103,8 @@ Significant technical decisions are recorded here so contributors can see not on
 
 **Consequences.** Decisions about threading are driven by data. Cross-origin isolation headers are configured from the start so the experiment is possible.
 
+**Outcome.** [P-08](P-08-Multithreaded-Engine) measured the multithreaded bundle in October 2026, with DuckDB-wasm 1.32.0 (DuckDB v1.4.3). It roughly halved scans and aggregations over in-memory data, but it isn't adopted: the `wasm_threads` Parquet and JSON extensions don't link into it, files registered by handle aren't visible to its threads, and a large GROUP BY intermittently crashes it. Blinkql stays single-threaded, and the experiment is repeated on the next DuckDB-wasm upgrade.
+
 ---
 
 ## ADR-008: Self-host the DuckDB-wasm assets

@@ -72,7 +72,7 @@ flowchart LR
 
 **Exit criteria:** every template runs on the sample data and on a user file with mapped columns.
 
-## M6: Performance pass II, cold start & rendering 🔜
+## M6: Performance pass II, cold start & rendering 🛠️
 
 - Lazy engine loading after the app shell; self-hosted engine with long-term caching
 - Service worker caching and offline mode (PWA)

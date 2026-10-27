@@ -43,7 +43,7 @@ Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Posi
 | Operations analytics pack: OEE, downtime, shifts, reconciliation | 🛠️ In progress |
 | Export results as CSV, Parquet or PNG | ✅ Shipped |
 | Shareable query links (the query is shared, the data never is) | 🔜 Planned |
-| Offline support (PWA) | 🔜 Planned |
+| Offline support (PWA) | ✅ Shipped |
 
 Legend: ✅ Shipped · 🛠️ In progress · 🔜 Planned
 

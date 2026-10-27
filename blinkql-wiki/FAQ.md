@@ -25,7 +25,7 @@ No. Blinkql is an independent open-source project built on DuckDB-wasm. It is no
 Not directly. Browsers can't open raw database connections. Export the data you need to CSV or Parquet and open it in Blinkql.
 
 ### Does it work offline?
-Offline support (installable as a PWA) is planned. Once the app has loaded, local-file analysis needs no network.
+Yes. Once you have opened the workbench, it works offline: it opens, imports local files and runs queries with no network.
 
 ### Can I self-host Blinkql?
 Yes. `pnpm build` produces static files that can be served from any host that can set the cross-origin isolation headers described in [Tech Stack](Tech-Stack).

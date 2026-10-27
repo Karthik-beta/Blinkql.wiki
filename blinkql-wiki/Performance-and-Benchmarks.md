@@ -82,12 +82,12 @@ Each experiment gets an ID, a hypothesis and a published result.
 | P-04 | Virtualized grid (TanStack Virtual) | Constant render cost regardless of row count | ✅ [Published](P-04-Virtualized-Grid) |
 | P-05 | Stream record batches; render the first rows before the full result arrives | Faster time to first rows on large results | ✅ [Published](P-05-Streaming-Batches) |
 | P-06 | Query cancellation and superseded-query handling | No wasted work when users re-run quickly | ✅ [Published](P-06-Query-Cancellation) |
-| P-07 | Lazy-load and cache the engine (self-hosted, immutable caching, service worker) | Faster cold and warm start | 🔜 Planned |
-| P-08 | Single-threaded vs multithreaded engine bundle | Faster large scans and aggregations on multi-core machines | 🔜 Planned |
+| P-07 | Lazy-load and cache the engine (self-hosted, immutable caching, service worker) | Faster cold and warm start | ✅ [Published](P-07-Lazy-Cached-Engine) |
+| P-08 | Single-threaded vs multithreaded engine bundle | Faster large scans and aggregations on multi-core machines | ✅ [Published](P-08-Multithreaded-Engine) (not adopted) |
 | P-09 | Convert CSV to Parquet on import (stored in OPFS) | Much faster repeat queries | ✅ [Published](P-09-CSV-to-Parquet) |
 | P-10 | SQL-side downsampling for charts vs client-side | Smooth charts on million-point series | ✅ [Published](P-10-Chart-Downsampling) |
-| P-11 | Canvas-rendered grid vs DOM virtualization | Higher scroll frame rate on wide tables | 🔜 Planned |
-| P-12 | Code-split the editor and chart libraries | Smaller initial bundle, faster first paint | 🔜 Planned |
+| P-11 | Canvas-rendered grid vs DOM virtualization | Higher scroll frame rate on wide tables | ✅ [Published](P-11-Canvas-Grid) (not adopted) |
+| P-12 | Code-split the editor and chart libraries | Smaller initial bundle, faster first paint | ✅ [Published](P-12-Code-Splitting) |
 
 ## Write-up template
 
