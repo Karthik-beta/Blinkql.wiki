@@ -93,7 +93,7 @@ flowchart LR
 
 **Exit criteria:** the [success metrics](Goals-and-Non-Goals) are met; v1.0 tagged.
 
-## M8: Excel, reports and logistics ✅
+## M8: Excel, reports and logistics 🛠️
 
 *Goal: the first features after v1.0, picked from the ideas below.*
 
