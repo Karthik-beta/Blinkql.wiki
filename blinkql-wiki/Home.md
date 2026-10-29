@@ -11,7 +11,7 @@ Powered by [DuckDB-wasm](https://github.com/duckdb/duckdb-wasm) and [Apache Arro
 | 🌐 **Live app** | [blinkql.karthik.nz](https://blinkql.karthik.nz) |
 | 📦 **Source** | [github.com/Karthik-beta/Blinkql](https://github.com/Karthik-beta/Blinkql) |
 | 📄 **License** | MIT |
-| 🚧 **Status** | Early development. See the [Roadmap](Roadmap-and-Milestones) |
+| 🎉 **Status** | Version 1.0. See the [Roadmap](Roadmap-and-Milestones) for what's next |
 
 ---
 
@@ -28,7 +28,7 @@ Blinkql takes a different route:
 
 Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Positioning](Market-Gap-and-Positioning).
 
-## Planned feature set
+## Feature set
 
 | Feature | Status |
 |---|---|
@@ -42,8 +42,11 @@ Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Posi
 | Local persistence (OPFS): reopen datasets without re-importing | ✅ Shipped |
 | Operations analytics pack: OEE, downtime, shifts, reconciliation | ✅ Shipped |
 | Export results as CSV, Parquet or PNG | ✅ Shipped |
-| Shareable query links (the query is shared, the data never is) | 🔜 Planned |
+| Shareable query links (the query is shared, the data never is) | ✅ Shipped |
 | Offline support (PWA) | ✅ Shipped |
+| Command palette and keyboard shortcuts | ✅ Shipped |
+| Onboarding tour using the sample datasets | ✅ Shipped |
+| Accessibility: axe-checked core flows, keyboard-only use | ✅ Shipped |
 
 Legend: ✅ Shipped · 🛠️ In progress · 🔜 Planned
 

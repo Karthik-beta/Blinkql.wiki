@@ -83,7 +83,7 @@ flowchart LR
 
 **Exit criteria:** all [performance budgets](Performance-and-Benchmarks#performance-budgets) met; CI fails on budget regression.
 
-## M7: v1.0 🛠️
+## M7: v1.0 ✅
 
 - Accessibility pass: keyboard-only flows, screen-reader labels, axe-clean core flows
 - Keyboard shortcuts and a command palette
