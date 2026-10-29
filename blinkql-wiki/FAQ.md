@@ -7,10 +7,10 @@ No. Blinkql has no backend. Files are read by your browser and processed inside 
 It depends on your machine, the file format and the query. The engine's memory is capped at 4 GB by WebAssembly, and browsers may allow less. Parquet goes much further than CSV because the engine reads only the columns it needs. Concrete guidance will come from the [benchmarks](Performance-and-Benchmarks); see [Browser Support & Limitations](Browser-Support-and-Limitations) for tips.
 
 ### Which file formats are supported?
-CSV (and other delimited text), Parquet and JSON / JSON Lines, from local files or remote URLs. Excel import is on the [ideas list](Roadmap-and-Milestones).
+CSV (and other delimited text), Excel (`.xlsx`, first sheet), Parquet and JSON / JSON Lines. CSV, Parquet and JSON can also be read from remote URLs. The older `.xls` format isn't supported: save it as `.xlsx` first.
 
 ### Do I need to know SQL?
-SQL unlocks everything, but it isn't required for common tasks. One-click profiling, a chart builder and ready-made templates (OEE, downtime Pareto, reconciliation and more) are planned for users who don't write SQL.
+SQL unlocks everything, but it isn't required for common tasks. One-click profiling, a chart builder and ready-made templates (OEE, downtime Pareto, reconciliation, on-time delivery and more) are there for users who don't write SQL.
 
 ### Why DuckDB?
 DuckDB is a fast, in-process analytical database with a rich SQL dialect and native readers for CSV, Parquet and JSON. Its WebAssembly build, DuckDB-wasm, brings that engine to the browser.

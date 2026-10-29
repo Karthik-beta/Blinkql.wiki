@@ -209,7 +209,30 @@ LIMIT 20;
 
 ---
 
-## 8. Teaching SQL with real data
+## 8. Carrier performance from a transport export
+
+**Who:** Logistics or supply-chain analyst
+
+**Situation:** The monthly carrier review needs on-time delivery and cost per kg by carrier and lane. The transport management system exports shipments with customer names and addresses, so the file can't go into a cloud tool.
+
+**With Blinkql:** Open the export (CSV or Excel), choose the *On-time delivery by carrier* template and map its columns, or write the query directly:
+
+```sql
+SELECT
+  carrier,
+  count(delivered_date) AS delivered,
+  round(100 * count(*) FILTER (WHERE delivered_date <= promised_date)
+    / count(delivered_date), 1) AS on_time_pct
+FROM shipments
+GROUP BY carrier
+ORDER BY on_time_pct;
+```
+
+Save the result and its chart as an HTML report for the review, and the shipment data stays on the analyst's laptop.
+
+---
+
+## 9. Teaching SQL with real data
 
 **Who:** Trainers, colleges, bootcamps, team leads onboarding analysts
 

@@ -11,7 +11,7 @@ Powered by [DuckDB-wasm](https://github.com/duckdb/duckdb-wasm) and [Apache Arro
 | 🌐 **Live app** | [blinkql.karthik.nz](https://blinkql.karthik.nz) |
 | 📦 **Source** | [github.com/Karthik-beta/Blinkql](https://github.com/Karthik-beta/Blinkql) |
 | 📄 **License** | MIT |
-| 🎉 **Status** | Version 1.0. See the [Roadmap](Roadmap-and-Milestones) for what's next |
+| 🎉 **Status** | Version 1.1. See the [Roadmap](Roadmap-and-Milestones) for what's next |
 
 ---
 
@@ -32,7 +32,7 @@ Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Posi
 
 | Feature | Status |
 |---|---|
-| Drag-and-drop CSV, Parquet and JSON import | ✅ Shipped |
+| Drag-and-drop CSV, Excel (.xlsx), Parquet and JSON import | ✅ Shipped |
 | SQL editor with schema-aware autocomplete | ✅ Shipped |
 | Schema browser and one-click data profiling | ✅ Shipped |
 | Virtualized results grid for millions of rows | ✅ Shipped |
@@ -41,7 +41,9 @@ Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Posi
 | Query cancellation and query history | ✅ Shipped |
 | Local persistence (OPFS): reopen datasets without re-importing | ✅ Shipped |
 | Operations analytics pack: OEE, downtime, shifts, reconciliation | ✅ Shipped |
+| Logistics pack: on-time delivery, lead time, cost per kg | ✅ Shipped |
 | Export results as CSV, Parquet or PNG | ✅ Shipped |
+| Export an analysis as a self-contained HTML report | ✅ Shipped |
 | Shareable query links (the query is shared, the data never is) | ✅ Shipped |
 | Offline support (PWA) | ✅ Shipped |
 | Command palette and keyboard shortcuts | ✅ Shipped |

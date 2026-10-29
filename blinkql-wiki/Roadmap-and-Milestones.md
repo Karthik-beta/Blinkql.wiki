@@ -7,7 +7,7 @@ Legend: ✅ Done · 🛠️ In progress · 🔜 Planned
 ```mermaid
 flowchart LR
   M0["M0<br/>Foundations"] --> M1["M1<br/>Core query loop"] --> M2["M2<br/>Perf pass I"] --> M3["M3<br/>Explore & visualize"]
-  M3 --> M4["M4<br/>Big files & persistence"] --> M5["M5<br/>Operations pack"] --> M6["M6<br/>Perf pass II"] --> M7["M7<br/>v1.0"]
+  M3 --> M4["M4<br/>Big files & persistence"] --> M5["M5<br/>Operations pack"] --> M6["M6<br/>Perf pass II"] --> M7["M7<br/>v1.0"] --> M8["M8<br/>Excel, reports<br/>& logistics"]
 ```
 
 ## M0: Foundations ✅
@@ -93,16 +93,25 @@ flowchart LR
 
 **Exit criteria:** the [success metrics](Goals-and-Non-Goals) are met; v1.0 tagged.
 
+## M8: Excel, reports and logistics ✅
+
+*Goal: the first features after v1.0, picked from the ideas below.*
+
+- Excel (`.xlsx`) import with DuckDB's `excel` extension, served from our own origin and loaded on first use ([#167](https://github.com/Karthik-beta/Blinkql/issues/167))
+- Export an analysis as a self-contained HTML report: the SQL, the chart and the first 1,000 rows, readable offline ([#168](https://github.com/Karthik-beta/Blinkql/issues/168))
+- Logistics template pack: a shipments sample, on-time delivery by carrier, delivery lead time by lane and cost per kg ([#169](https://github.com/Karthik-beta/Blinkql/issues/169))
+
+**Exit criteria:** all three shipped; v1.1 tagged.
+
 ## Beyond 1.0: ideas under discussion
 
 Not committed. Open for discussion and contributions:
 
 - **Natural-language-to-SQL assistant**, strictly opt-in, using a bring-your-own API key or an in-browser model, with a clear disclosure of exactly what is sent
 - **Notebook-style analyses** with multiple query and chart cells
-- **Export an analysis as a self-contained HTML report**
-- **Excel (`.xlsx`) import**
 - **Geospatial queries** with the DuckDB spatial extension, for plant layouts and logistics
 - **The results grid as a standalone, embeddable package**
-- **More template packs**: logistics, retail, finance, workforce analytics
+- **More template packs**: retail, finance, workforce analytics
+- **Excel import, next steps**: choosing a sheet, and columns that mix numbers and text
 
 Have an idea? Start a thread in [Discussions](https://github.com/Karthik-beta/Blinkql/discussions).
