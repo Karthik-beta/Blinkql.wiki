@@ -99,7 +99,7 @@ e2e/                # Playwright tests
 flowchart LR
   Dev["Pull request"] --> CI["GitHub Actions<br/>typecheck · lint · test · build · e2e · bench"]
   CI --> Preview["Vercel preview URL"]
-  Main["Merge to main"] --> Prod["blinkql.vercel.app<br/>static files + headers"]
+  Main["Merge to main"] --> Prod["blinkql.karthik.nz<br/>static files + headers"]
 ```
 
 No servers, no databases, nothing to scale. Every visitor brings their own compute.

@@ -54,7 +54,7 @@ flowchart LR
 |---|---|
 | Continuous integration | **GitHub Actions**: typecheck, lint, unit tests, build, end-to-end tests, bundle-size check and a benchmark smoke test on every pull request |
 | Preview environments | A **Vercel** preview deployment for every pull request |
-| Production | **Vercel** static hosting at [blinkql.vercel.app](https://blinkql.vercel.app), deployed from `main` |
+| Production | **Vercel** static hosting at [blinkql.karthik.nz](https://blinkql.karthik.nz), deployed from `main` |
 | Engine assets | DuckDB-wasm bundles and the DuckDB extensions Blinkql uses (`parquet`, `json`) are **self-hosted** (same origin, version-pinned, long-term cached; extensions are checksum-verified at build time) rather than loaded from a CDN; see [ADR-008](Architecture-Decision-Records) |
 
 Response headers are set in [`vercel.json`](https://github.com/Karthik-beta/Blinkql/blob/main/vercel.json), the single source for production, previews and local development (Vite's dev and preview servers read the same file):
