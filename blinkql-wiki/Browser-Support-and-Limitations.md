@@ -31,6 +31,6 @@ The latest two versions of **Chrome**, **Edge**, **Firefox** and **Safari** on d
 
 ## Tips for large files
 
-1. Convert CSV to Parquet once (Blinkql will offer this on import), then query the Parquet copy.
-2. Close results you no longer need; each open result holds memory.
-3. If the engine runs out of memory, Blinkql restarts it safely. Try narrowing the query with filters, fewer columns or aggregation.
+1. Convert a CSV table to Parquet once, with the **Convert to Parquet** button on its row in the Tables list (or focus the row and press C). Later queries, and the table after a reload, read the Parquet copy. This works for CSV files you imported, not for remote URLs.
+2. Only the latest result is held in memory, and running another query replaces it. Aggregate or add a `LIMIT` rather than returning millions of raw rows.
+3. If a query runs out of memory, it fails with an error like any other and the engine keeps running. Narrow the query with filters, fewer columns or aggregation, and run it again. If the engine itself stops, the status bar says so and offers **Restart engine** (also in the command palette), which starts a fresh engine and imports your tables again.

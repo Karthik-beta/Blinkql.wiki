@@ -691,7 +691,7 @@ One word per idea, used everywhere. The button, the tooltip, the shortcut list a
 | **File** | dataset, source, upload | What you drop in or open |
 | **Table** | relation, view, dataframe | What you query. Each file becomes a table. |
 | **Query** | statement, script, cell | The SQL in a tab |
-| **Run** / **Stop** | execute, submit / cancel, abort | Start or end a query |
+| **Run** / **Cancel** | execute, submit / stop, abort | Start or end a query |
 | **Results** | output, data, response | What a query returns |
 | **Rows**, **columns** | records, fields, attributes | Parts of a table |
 | **Engine** | DuckDB, WASM, backend, server | The thing that runs queries. Name DuckDB only in About and attribution. |

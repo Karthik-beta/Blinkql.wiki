@@ -12,7 +12,7 @@ Concrete scenarios Blinkql is designed for. Example queries use DuckDB SQL; tabl
 
 **Today:** The file gets split, pivot tables time out, and OEE formulas are copied across sheets by hand.
 
-**With Blinkql:** Drop the file, pick the OEE template (or write the SQL), and get a ranked table and chart of the worst-performing machines in seconds.
+**With Blinkql:** Drop the file, pick the OEE template (or write the SQL), and get every machine's OEE as a ranked table and chart in seconds. The template puts the best machine first; the query below puts the worst first.
 
 ```sql
 WITH daily AS (
