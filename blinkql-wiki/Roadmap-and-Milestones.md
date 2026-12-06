@@ -8,7 +8,11 @@ Legend: ✅ Done · 🛠️ In progress · 🔜 Planned
 flowchart LR
   M0["M0<br/>Foundations"] --> M1["M1<br/>Core query loop"] --> M2["M2<br/>Perf pass I"] --> M3["M3<br/>Explore & visualize"]
   M3 --> M4["M4<br/>Big files & persistence"] --> M5["M5<br/>Operations pack"] --> M6["M6<br/>Perf pass II"] --> M7["M7<br/>v1.0"] --> M8["M8<br/>Excel, reports<br/>& logistics"]
+  M8 --> M9["M9<br/>Explore results"] --> M10["M10<br/>Summarise<br/>without SQL"] --> M11["M11<br/>Engine 2.0<br/>& editor"]
+  M11 --> M12["M12<br/>Workbooks"] --> M13["M13<br/>Notebooks<br/>& reports"] --> M14["M14<br/>Opt-in assistant"] --> M15["M15<br/>Clean & scale"]
 ```
+
+Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a large file without writing SQL, and a modern editor for those who do. Version 2.0 (M12–M15) makes work repeatable: keep an analysis as a file and re-run it on next month's export. Everything stays in the browser, with no backend and no account.
 
 ## M0: Foundations ✅
 
@@ -103,15 +107,94 @@ flowchart LR
 
 **Exit criteria:** all three shipped; v1.1 tagged.
 
-## Beyond 1.0: ideas under discussion
+## Version 1.5
+
+### M9: Explore results 🔜
+
+*Goal: find what you need in a large result without rewriting the query.*
+
+- Filter, sort and search in the results grid, run by the engine over the whole result, not only the rows on screen
+- Column statistics in the grid: blanks, distinct values, a small histogram and the most common values
+- Export results to Excel (`.xlsx`) and JSON, alongside CSV and Parquet
+
+**Exit criteria:** a 2-million-row result can be filtered, sorted and searched without blocking the page; every grid action is usable by keyboard and screen reader; released.
+
+### M10: Summarise without SQL 🔜
+
+*Goal: someone who doesn't write SQL can summarise and combine files, and see the SQL that did it.*
+
+- A "group and summarise" panel: choose columns to group by, totals to calculate and rows to keep; Blinkql writes the SQL into the editor and runs it
+- A "combine files" dialog: join two tables on chosen columns, with a preview of matched and unmatched rows
+- Paste a table copied from a spreadsheet as a new table
+
+**Exit criteria:** in a usability check, someone who doesn't write SQL can total a file by two columns and join it to a second file in under two minutes; released.
+
+### M11: Engine 2.0 and editor 🔜
+
+*Goal: move to a supported engine, and use what it adds.*
+
+- Upgrade to a DuckDB 2.0-based engine once a release is published, re-pin the self-hosted extensions and drop the `mvp` build
+- Keep saved work running: rewrite the old `x -> x + 1` lambda syntax in saved queries, history and share links, and check that stored datasets survive the upgrade
+- Underline errors at their exact position, and format SQL with one shortcut
+- Query parameters: a `$name` in the SQL gets an input box, which also makes templates adjustable
+- Open `.duckdb` and SQLite files
+- Multiple query tabs
+
+**Exit criteria:** every saved query, template and stored dataset from v1.x works after the upgrade; all performance budgets met; v1.5 tagged. If no DuckDB 2.0-based engine is published when M11 starts, M11 swaps places with M12.
+
+## Version 2.0
+
+### M12: Workbooks 🔜
+
+*Goal: keep an analysis and re-run it on next month's file.*
+
+- A `.blinkql` workbook file, in plain readable text, holding several queries, chart settings, parameters and column mappings, never data
+- "Re-run on a new file": apply a workbook to a new export and match any renamed columns
+- Share a small workbook as a link, with a file download when the link gets too long
+
+### M13: Notebooks and reports 🔜
+
+*Goal: tell the story of an analysis in one place.*
+
+- A notebook view of a workbook: SQL, text and chart cells in order, where later cells can use earlier results by name
+- An HTML report with several charts, clearly labelled as containing result data
+
+### M14: Opt-in assistant 🔜
+
+*Goal: help fix and draft SQL without weakening the privacy promise.*
+
+- "Fix this error": suggest a corrected query and run it only when the user accepts
+- "Draft SQL from a question", always shown as SQL before it runs
+- Off by default. It uses an on-device model where the browser has one, or the user's own API key. A first-use screen lists exactly what leaves the device (SQL, error text, table and column names) and never sends row values unless separately allowed
+
+### M15: Clean and compare 🔜
+
+*Goal: tidy and check data in place.*
+
+- One-click column clean-ups (trim, change case, split, change type with a count of values that failed, remove duplicates, fill blanks), each added as a visible SQL step that re-runs with the workbook
+- Compare two results or files: schema differences, row counts and changed values
+- Re-test the multithreaded engine ([P-08](P-08-Multithreaded-Engine)) on the 2.0 engine
+
+**Exit criteria for 2.0:** a workbook made on one month's export re-runs on the next month's, including renamed columns; v2.0 tagged.
+
+## Ideas under discussion
 
 Not committed. Open for discussion and contributions:
 
-- **Natural-language-to-SQL assistant**, strictly opt-in, using a bring-your-own API key or an in-browser model, with a clear disclosure of exactly what is sent
-- **Notebook-style analyses** with multiple query and chart cells
-- **Geospatial queries** with the DuckDB spatial extension, for plant layouts and logistics
+- **Maps** for location columns with the DuckDB spatial extension
+- **"Open with Blinkql"** from the file manager, and remembering a folder of exports (Chromium only)
+- **Grouping near-duplicate values**, such as customer or carrier names spelt differently
 - **The results grid as a standalone, embeddable package**
 - **More template packs**: retail, finance, workforce analytics
 - **Excel import, next steps**: choosing a sheet, and columns that mix numbers and text
+
+## Not planned
+
+- **Real-time co-editing**: it needs a server to connect browsers, which breaks the no-backend promise
+- **Scheduled refresh, alerts and managed dashboards**: they need a server; see [Goals & Non-Goals](Goals-and-Non-Goals)
+- **A built-in proxy for remote files**: requests would pass through a server
+- **Stored cloud credentials**: use pre-signed links instead
+- **Direct database connections** (Postgres, MySQL): the engine can't make them from a browser
+- **Python cells**: a large download for a SQL-first tool
 
 Have an idea? Start a thread in [Discussions](https://github.com/Karthik-beta/Blinkql/discussions).
