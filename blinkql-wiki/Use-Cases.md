@@ -99,7 +99,7 @@ ORDER BY production_day, shift;
 
 **Today:** VLOOKUPs across two large sheets, which are slow and fragile.
 
-**With Blinkql:** A full outer join that surfaces every part where the two systems disagree, largest variance first.
+**With Blinkql:** A full outer join that surfaces every part where the two systems disagree, largest variance first. Without SQL, **Combine** joins the two tables on `part_code` and previews how many rows match before it runs.
 
 ```sql
 WITH issued AS (
@@ -228,7 +228,7 @@ GROUP BY carrier
 ORDER BY on_time_pct;
 ```
 
-Save the result and its chart as an HTML report for the review, and the shipment data stays on the analyst's laptop.
+Save the result and its chart as an HTML report for the review, or export it to Excel, and the shipment data stays on the analyst's laptop.
 
 ---
 

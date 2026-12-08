@@ -97,7 +97,7 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 
 **Exit criteria:** the [success metrics](Goals-and-Non-Goals) are met; v1.0 tagged.
 
-## M8: Excel, reports and logistics 🛠️
+## M8: Excel, reports and logistics ✅
 
 *Goal: the first features after v1.0, picked from the ideas below.*
 
@@ -105,21 +105,21 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 - Export an analysis as a self-contained HTML report: the SQL, the chart and the first 1,000 rows, readable offline ([#168](https://github.com/Karthik-beta/Blinkql/issues/168))
 - Logistics template pack: a shipments sample, on-time delivery by carrier, delivery lead time by lane and cost per kg ([#169](https://github.com/Karthik-beta/Blinkql/issues/169))
 
-**Exit criteria:** all three shipped; v1.1 tagged.
+**Exit criteria:** all three shipped. Released as part of v1.5; there was no separate v1.1 tag.
 
 ## Version 1.5
 
-### M9: Explore results 🔜
+### M9: Explore results ✅
 
 *Goal: find what you need in a large result without rewriting the query.*
 
 - Filter, sort and search in the results grid, run by the engine over the whole result, not only the rows on screen
 - Column statistics in the grid: blanks, distinct values, a small histogram and the most common values
-- Export results to Excel (`.xlsx`) and JSON, alongside CSV and Parquet
+- Export results to Excel (`.xlsx`), JSON and NDJSON, alongside CSV and Parquet
 
 **Exit criteria:** a 2-million-row result can be filtered, sorted and searched without blocking the page; every grid action is usable by keyboard and screen reader; released.
 
-### M10: Summarise without SQL 🔜
+### M10: Summarise without SQL ✅
 
 *Goal: someone who doesn't write SQL can summarise and combine files, and see the SQL that did it.*
 
@@ -129,7 +129,7 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 
 **Exit criteria:** in a usability check, someone who doesn't write SQL can total a file by two columns and join it to a second file in under two minutes; released.
 
-### M11: Engine 2.0 and editor 🔜
+### M11: Engine 2.0 and editor 🛠️
 
 *Goal: move to a supported engine, and use what it adds.*
 
@@ -140,7 +140,11 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 - Open `.duckdb` and SQLite files
 - Multiple query tabs
 
-**Exit criteria:** every saved query, template and stored dataset from v1.x works after the upgrade; all performance budgets met; v1.5 tagged. If no DuckDB 2.0-based engine is published when M11 starts, M11 swaps places with M12.
+**Shipped in v1.5:** query tabs, `$name` query parameters, SQL formatting (Shift+Alt+F) and opening `.duckdb` database files read-only, with each table listed. Still to do: underlining errors at their exact position, and SQLite files, which this engine build can't open from a dropped file.
+
+**Waiting for an upstream release:** no DuckDB 2.0-based DuckDB-wasm build has been published on npm, so the engine upgrade, the lambda rewrite and the stored-dataset check move to a later release. v1.5 still runs on the 1.x engine.
+
+**Exit criteria:** every saved query, template and stored dataset from v1.x works after the upgrade; all performance budgets met. v1.5 was tagged with the editor items above; the upgrade gets its own release when the engine is published.
 
 ## Version 2.0
 

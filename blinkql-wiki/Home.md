@@ -11,7 +11,7 @@ Powered by [DuckDB-wasm](https://github.com/duckdb/duckdb-wasm) and [Apache Arro
 | 🌐 **Live app** | [blinkql.karthik.nz](https://blinkql.karthik.nz) |
 | 📦 **Source** | [github.com/Karthik-beta/Blinkql](https://github.com/Karthik-beta/Blinkql) |
 | 📄 **License** | MIT |
-| 🎉 **Status** | Version 1.0. See the [Roadmap](Roadmap-and-Milestones) for what's next |
+| 🎉 **Status** | Version 1.5. See the [Roadmap](Roadmap-and-Milestones) for what's next |
 
 ---
 
@@ -36,16 +36,24 @@ Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Posi
 | SQL editor with schema-aware autocomplete | ✅ Shipped |
 | Schema browser and one-click data profiling | ✅ Shipped |
 | Virtualized results grid for millions of rows | ✅ Shipped |
+| Sort, filter and search the whole result from the grid | ✅ Shipped |
+| Column statistics: blanks, distinct values, top values and a histogram | ✅ Shipped |
+| Group and summarise a table without writing SQL | ✅ Shipped |
+| Combine two tables, with a preview of matched and unmatched rows | ✅ Shipped |
+| Paste a table copied from a spreadsheet | ✅ Shipped |
+| Open DuckDB database files (read-only), each table listed | ✅ Shipped |
+| Query tabs, `$name` parameters and SQL formatting | ✅ Shipped |
 | Query remote Parquet over HTTP (range requests) | ✅ Shipped |
 | Charts: bar, line, scatter, histogram, Pareto | ✅ Shipped |
 | Query cancellation and query history | ✅ Shipped |
 | Local persistence (OPFS): reopen datasets without re-importing | ✅ Shipped |
 | Operations analytics pack: OEE, downtime, shifts, reconciliation | ✅ Shipped |
 | Logistics pack: on-time delivery, lead time, cost per kg | ✅ Shipped |
-| Export results as CSV, Parquet or PNG | ✅ Shipped |
+| Export results as CSV, Parquet, Excel (.xlsx), JSON, NDJSON or PNG | ✅ Shipped |
 | Export an analysis as a self-contained HTML report | ✅ Shipped |
 | Shareable query links (the query is shared, the data never is) | ✅ Shipped |
 | Offline support (PWA) | ✅ Shipped |
+| Layout for phones and tablets | ✅ Shipped |
 | Command palette and keyboard shortcuts | ✅ Shipped |
 | Onboarding tour using the sample datasets | ✅ Shipped |
 | Accessibility: axe-checked core flows, keyboard-only use | ✅ Shipped |

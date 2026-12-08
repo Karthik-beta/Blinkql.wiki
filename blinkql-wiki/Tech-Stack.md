@@ -23,6 +23,7 @@ flowchart LR
 | In-memory data format | **Apache Arrow JS** (`apache-arrow`) | Columnar results that cross the worker boundary without row-by-row conversion |
 | Threading | **Web Workers**: DuckDB-wasm's worker-based async API, plus **Comlink** for any additional Blinkql workers | Query execution and heavy processing stay off the main thread |
 | SQL editor | **CodeMirror 6** with `@codemirror/lang-sql` | Lightweight and modular, with schema-aware autocomplete; see [ADR-005](Architecture-Decision-Records) |
+| SQL formatting | **sql-formatter** (DuckDB dialect) | Formats the selection or the whole query with one shortcut. Loaded on first use, so it adds nothing to the initial download |
 | Results grid | **TanStack Virtual**, evolving to a **custom canvas-rendered grid** | Only visible rows are rendered; the canvas grid is a planned performance milestone |
 | Charts | **Apache ECharts** (canvas renderer), plus **uPlot** for dense time series | Canvas rendering scales to large point counts where SVG struggles |
 | UI components | **shadcn/ui** (**Base UI** primitives, *Mira* style) + **Tailwind CSS** v4 | Accessible primitives and a consistent design, with components owned in the repo. Base UI has been shadcn/ui's default since July 2026 and is its recommendation for new projects; see [ADR-009](Architecture-Decision-Records) and [Design Language](Design-Language) |
