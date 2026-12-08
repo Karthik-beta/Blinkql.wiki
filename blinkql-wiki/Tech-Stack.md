@@ -23,6 +23,7 @@ flowchart LR
 | In-memory data format | **Apache Arrow JS** (`apache-arrow`) | Columnar results that cross the worker boundary without row-by-row conversion |
 | Threading | **Web Workers**: DuckDB-wasm's worker-based async API, plus **Comlink** for any additional Blinkql workers | Query execution and heavy processing stay off the main thread |
 | SQL editor | **CodeMirror 6** with `@codemirror/lang-sql` | Lightweight and modular, with schema-aware autocomplete; see [ADR-005](Architecture-Decision-Records) |
+| SQLite files | **sql.js** in a Web Worker | Reads SQLite databases, which DuckDB-wasm 1.x can't open from a dropped file. Loaded only when a SQLite file is opened |
 | SQL formatting | **sql-formatter** (DuckDB dialect) | Formats the selection or the whole query with one shortcut. Loaded on first use, so it adds nothing to the initial download |
 | Results grid | **TanStack Virtual**, evolving to a **custom canvas-rendered grid** | Only visible rows are rendered; the canvas grid is a planned performance milestone |
 | Charts | **Apache ECharts** (canvas renderer), plus **uPlot** for dense time series | Canvas rendering scales to large point counts where SVG struggles |

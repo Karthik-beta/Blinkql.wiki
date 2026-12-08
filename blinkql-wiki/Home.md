@@ -11,7 +11,7 @@ Powered by [DuckDB-wasm](https://github.com/duckdb/duckdb-wasm) and [Apache Arro
 | 🌐 **Live app** | [blinkql.karthik.nz](https://blinkql.karthik.nz) |
 | 📦 **Source** | [github.com/Karthik-beta/Blinkql](https://github.com/Karthik-beta/Blinkql) |
 | 📄 **License** | MIT |
-| 🎉 **Status** | Version 1.5. See the [Roadmap](Roadmap-and-Milestones) for what's next |
+| 🎉 **Status** | Version 1.5.1. See the [Roadmap](Roadmap-and-Milestones) for what's next |
 
 ---
 
@@ -42,6 +42,7 @@ Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Posi
 | Combine two tables, with a preview of matched and unmatched rows | ✅ Shipped |
 | Paste a table copied from a spreadsheet | ✅ Shipped |
 | Open DuckDB database files (read-only), each table listed | ✅ Shipped |
+| Open SQLite databases, each table copied in | ✅ Shipped |
 | Query tabs, `$name` parameters and SQL formatting | ✅ Shipped |
 | Query remote Parquet over HTTP (range requests) | ✅ Shipped |
 | Charts: bar, line, scatter, histogram, Pareto | ✅ Shipped |
