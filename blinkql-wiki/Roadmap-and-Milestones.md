@@ -140,9 +140,9 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 - Open `.duckdb` and SQLite files
 - Multiple query tabs
 
-**Shipped in v1.5:** query tabs, `$name` query parameters, SQL formatting (Shift+Alt+F) and opening `.duckdb` database files read-only, with each table listed. Still to do: underlining errors at their exact position, and SQLite files, which this engine build can't open from a dropped file.
+**Shipped in v1.5:** query tabs, `$name` query parameters, SQL formatting (Shift+Alt+F) and opening `.duckdb` database files read-only, with each table listed. Errors are underlined wherever the 1.x engine reports a position, as since v1.0.
 
-**Waiting for an upstream release:** no DuckDB 2.0-based DuckDB-wasm build has been published on npm, so the engine upgrade, the lambda rewrite and the stored-dataset check move to a later release. v1.5 still runs on the 1.x engine.
+**Waiting for an upstream release:** no DuckDB 2.0-based DuckDB-wasm build has been published on npm, so the engine upgrade, the lambda rewrite and the stored-dataset check move to a later release, with the two items that depend on it: exact error positions for every mistake (from the 2.0 parser) and SQLite files (the `sqlite_scanner` extension can't open a dropped file on the 1.x build). v1.5 still runs on the 1.x engine.
 
 **Exit criteria:** every saved query, template and stored dataset from v1.x works after the upgrade; all performance budgets met. v1.5 was tagged with the editor items above; the upgrade gets its own release when the engine is published.
 
