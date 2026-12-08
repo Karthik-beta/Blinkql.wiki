@@ -17,9 +17,18 @@ Thanks for your interest in Blinkql! Contributions of every size are welcome, an
 
 > **Never share real personal or confidential data** in issues, discussions or pull requests. Use synthetic data that reproduces the shape of the problem.
 
+## Using AI tools
+
+You may use AI tools (chat assistants, code completion, coding agents) for any contribution. Two rules apply:
+
+1. **Say so.** Fill in the **AI assistance** section of the pull request template, or the matching field on an issue form: which tool you used and what for, such as "drafted the tests" or "suggested the SQL". "None" is a fine answer. The disclosure lives in the pull request, which the squash commit on `main` links to, so don't add AI co-author trailers to commits; the hooks reject them.
+2. **A person stays in charge.** You've read every line you submit, you understand it well enough to explain it and change it in review, and you've run the tests yourself. Reply to review comments in your own words. Pull requests opened by an agent with no person behind them, or code the author can't explain, are closed.
+
+The same goes for issues and comments: check every detail an AI tool wrote for you, especially steps to reproduce, and leave out anything you haven't confirmed. Maintainers review every change by hand, whoever or whatever wrote it.
+
 ## Development setup
 
-**Prerequisites:** Node.js 24 (the version in `.nvmrc`) and [pnpm](https://pnpm.io/). Node's Corepack provides the exact pnpm version the project pins: run `corepack enable pnpm` once.
+**Prerequisites:** Node.js 26 (the version in `.nvmrc`) and [pnpm](https://pnpm.io/). Node 26 no longer bundles Corepack, so install pnpm yourself at the version pinned in `package.json`'s `packageManager` field: `npm install --global pnpm@12.11.2`.
 
 ```bash
 git clone https://github.com/Karthik-beta/Blinkql.git
@@ -58,6 +67,7 @@ Before the first `pnpm test:e2e`, download Playwright's browsers once with `pnpm
 - [ ] **Performance-related changes include before/after benchmark numbers** (see the [write-up template](Performance-and-Benchmarks#write-up-template))
 - [ ] New interactive UI is keyboard-accessible and labelled
 - [ ] Docs or wiki updated if behaviour changed
+- [ ] AI assistance disclosed, and I've reviewed and understand every line
 
 ## Issue labels
 
