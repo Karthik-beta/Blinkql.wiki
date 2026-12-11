@@ -42,7 +42,7 @@ Workstreams: **1** no lost or confused work · **2** works on phones and tablets
 
 ## Order of work
 
-1. **Baseline (before any change).** Record the starting figures below on this page: Scorecard, coverage (once [#272](https://github.com/Karthik-beta/Blinkql/issues/272) lands), bundle sizes, and same-day benchmarks of v1.6.1.
+1. **Baseline (before any change).** Record the starting figures below on this page: Scorecard, alerts, tests and bundle sizes now, and coverage once [#272](https://github.com/Karthik-beta/Blinkql/issues/272) lands. Benchmarks are the exception: the reference laptop drifts about 10% between days, so v1.6.1 and the candidate are benchmarked back to back on the same day, at release (checklist step 2). Until then, CI's benchmark smoke test checks the budgets on every pull request.
 2. **Make CI trustworthy first:** [#271](https://github.com/Karthik-beta/Blinkql/issues/271) and [#272](https://github.com/Karthik-beta/Blinkql/issues/272). Every later change is judged by these checks, so they come first.
 3. **No lost work:** [#224](https://github.com/Karthik-beta/Blinkql/issues/224) and [#223](https://github.com/Karthik-beta/Blinkql/issues/223) (small), then [#222](https://github.com/Karthik-beta/Blinkql/issues/222) (a stored-format change, with tests that read the old format), then [#220](https://github.com/Karthik-beta/Blinkql/issues/220) once ADR-014 is accepted, then [#221](https://github.com/Karthik-beta/Blinkql/issues/221), which builds on the same tab storage.
 4. **Phones and tablets:** [#268](https://github.com/Karthik-beta/Blinkql/issues/268), then [#225](https://github.com/Karthik-beta/Blinkql/issues/225).
@@ -76,8 +76,9 @@ v1.7.0 ships only when all of these hold. The same list is on [#273](https://git
 | OpenSSF Best Practices | passing (100%), Baseline Level 1 met, Level 2 in progress | |
 | Open CodeQL / Dependabot alerts | 0 / 0 | |
 | Unit tests | 979 passing | |
+| Initial JavaScript (gzipped) | workbench 243.3 kB of 250 kB, landing 2.5 kB of 5 kB, docs 1.0 kB of 5 kB | |
 | Coverage | recorded by [#272](https://github.com/Karthik-beta/Blinkql/issues/272) | |
-| Benchmarks | same-day run of v1.6.1, recorded before the first change | |
+| Benchmarks | run at release: v1.6.1 and the candidate on the same day | |
 
 ## Release checklist
 
