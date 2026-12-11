@@ -29,7 +29,9 @@ You can verify all of this in your browser's DevTools, under the Network tab.
 - **Cross-origin isolation** (COOP/COEP) headers
 - **Self-hosted, version-pinned engine assets and extensions**, checksum-verified at build time, with no third-party CDN or extension repository at runtime
 - **Lockfile-pinned dependencies** with automated vulnerability alerts (Dependabot)
-- **Sandboxed execution:** SQL runs inside your own browser and can only access data you loaded or URLs you provided
+- **Sandboxed execution:** SQL runs inside your own browser and reads the data you loaded and any file or web address the query names. A query opened from a share link asks before it runs if it reads files or web addresses or changes settings, because a query someone else wrote could send data from your tables to another website
+
+- **Independent checks:** [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18006) passing badge and OpenSSF Baseline, [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/Karthik-beta/Blinkql) on every change, CodeQL code scanning, signed build provenance for releases, an [A+ TLS grade from SSL Labs](https://www.ssllabs.com/ssltest/analyze.html?d=blinkql.karthik.nz), and a [Security Assessment](Security-Assessment) of the threats we've considered
 
 ## Reporting a vulnerability
 
