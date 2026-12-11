@@ -14,6 +14,7 @@
 - [Performance & Benchmarks](Performance-and-Benchmarks)
 - [Decision Records (ADRs)](Architecture-Decision-Records)
 - [Privacy & Security](Privacy-and-Security)
+- [Security Assessment](Security-Assessment)
 - [Browser Support & Limitations](Browser-Support-and-Limitations)
 
 **Design**
