@@ -73,7 +73,7 @@ v1.7.0 ships only when all of these hold. The same list is on [#273](https://git
 | Measure | At the start (2026-12-11) | At release |
 |---|---|---|
 | OpenSSF Scorecard | 7.1 | |
-| OpenSSF Best Practices | passing (100%), Baseline Level 1 met, Level 2 in progress | |
+| OpenSSF Best Practices | passing (100%); Baseline Levels 1 and 2 met (100%) | |
 | Open CodeQL / Dependabot alerts | 0 / 0 | |
 | Unit tests | 979 passing | |
 | Initial JavaScript (gzipped) | workbench 243.3 kB of 250 kB, landing 2.5 kB of 5 kB, docs 1.0 kB of 5 kB | |
