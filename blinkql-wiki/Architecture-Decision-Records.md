@@ -17,7 +17,7 @@ Significant technical decisions are recorded here so contributors can see not on
 | ADR-011 | Keep imported files in OPFS by default | Accepted |
 | ADR-012 | Ask before running a shared query that reads beyond the loaded tables | Accepted |
 | ADR-013 | Make releases verifiable and contributions certified | Accepted |
-| ADR-014 | Each browser tab keeps its own query tabs | Proposed |
+| ADR-014 | Each browser tab keeps its own query tabs | Accepted |
 
 ---
 
@@ -227,7 +227,7 @@ Significant technical decisions are recorded here so contributors can see not on
 
 ## ADR-014: Each browser tab keeps its own query tabs
 
-**Status: proposed** for [#220](https://github.com/Karthik-beta/Blinkql/issues/220). Comment there before implementation starts.
+**Status: accepted** on 2026-12-11, for [#220](https://github.com/Karthik-beta/Blinkql/issues/220) in v1.7.
 
 **Context.** Query tabs are saved to one `localStorage` key (`blinkql-tabs`) 300 ms after a change. With Blinkql open in two windows, the one that saves last wins, and after a reload the other window's tabs and SQL are gone without warning.
 
