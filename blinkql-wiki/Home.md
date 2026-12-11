@@ -11,7 +11,7 @@ Powered by [DuckDB-wasm](https://github.com/duckdb/duckdb-wasm) and [Apache Arro
 | 🌐 **Live app** | [blinkql.karthik.nz](https://blinkql.karthik.nz) |
 | 📦 **Source** | [github.com/Karthik-beta/Blinkql](https://github.com/Karthik-beta/Blinkql) |
 | 📄 **License** | MIT |
-| 🎉 **Status** | Version 1.5.1. See the [Roadmap](Roadmap-and-Milestones) for what's next |
+| 🎉 **Status** | Version 1.6.1. Next is v1.7, a quality and trust release: see the [Release Plan](Release-Plan-v1.7) and the [Roadmap](Roadmap-and-Milestones) |
 
 ---
 
