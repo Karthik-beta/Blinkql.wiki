@@ -9,7 +9,7 @@ This page defines how Blinkql looks, moves, behaves and speaks, and explains why
 
 **Status:** version 1, written before the Milestone 0 scaffold. To change something, open a discussion or a pull request, the same as for any other decision.
 
-![The Blinkql workbench in light mode: a SQL editor with an OEE query above a results grid of 40 rows returned in 212 ms](images/design/workbench-light.png)
+![The Blinkql workbench in light mode: the orders sample in the sidebar, a query for orders, revenue and return rate by region and month in the editor, and its 84 result rows in the grid](images/design/workbench-light.png)
 
 ## The short version
 
@@ -399,7 +399,7 @@ The scale uses the traditional steps from Robert Bringhurst's *The Elements of T
 
 Large type is used rarely, only for empty states, onboarding and the landing page. When it is, **the full stop is the lamp.** On the first-run screen, the full stop in "Drop a file to start" is dim while the engine loads and lights up when it's ready. It's the same device as the wordmark: one bold idea, used consistently.
 
-![First-run screen: the headline "Drop a file to start" ends in a dim blue lamp, with Choose file and Open a URL buttons and three factory sample datasets](images/design/first-run-light.png)
+![First-run screen: the headline "Drop a file to start" ends in a dim blue lamp, with Choose file and Open a URL buttons and three sample datasets: shop orders, website events and subscriptions](images/design/first-run-light.png)
 
 ---
 
@@ -425,7 +425,7 @@ Large type is used rarely, only for empty states, onboarding and the landing pag
   sidebar 248 (resizable 200–400, collapsible)
 ```
 
-![The workbench in dark mode showing a downtime Pareto chart: four dark bars make up 80% of downtime and six faded bars the rest, with a cumulative line and a labelled 80% reference](images/design/workbench-dark.png)
+![The workbench in dark mode showing a Pareto chart of revenue by region: bars for six regions, largest first, with the cumulative share as a line against a 0–100% axis](images/design/workbench-dark.png)
 
 - **Docked panes, no floating cards.** The sidebar, editor and results sit flush and are separated by 1 px borders. Every pixel goes to the data.
 - **The results stay where they are.** Running a query never moves the editor or the results bar, so there's no layout shift (the CLS budget is 0.1 or less).
