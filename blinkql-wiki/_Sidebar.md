@@ -7,6 +7,7 @@
 - [Use Cases](Use-Cases)
 - [Goals & Non-Goals](Goals-and-Non-Goals)
 - [Roadmap & Milestones](Roadmap-and-Milestones)
+- [Release Plan v1.7](Release-Plan-v1.7)
 
 **Engineering**
 - [Tech Stack](Tech-Stack)

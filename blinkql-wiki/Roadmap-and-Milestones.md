@@ -9,7 +9,7 @@ flowchart LR
   M0["M0<br/>Foundations"] --> M1["M1<br/>Core query loop"] --> M2["M2<br/>Perf pass I"] --> M3["M3<br/>Explore & visualize"]
   M3 --> M4["M4<br/>Big files & persistence"] --> M5["M5<br/>Operations pack"] --> M6["M6<br/>Perf pass II"] --> M7["M7<br/>v1.0"] --> M8["M8<br/>Excel, reports<br/>& logistics"]
   M8 --> M9["M9<br/>Explore results"] --> M10["M10<br/>Summarise<br/>without SQL"] --> M11["M11<br/>Engine 2.0<br/>& editor"]
-  M11 --> M12["M12<br/>Workbooks"] --> M13["M13<br/>Notebooks<br/>& reports"] --> M14["M14<br/>Opt-in assistant"] --> M15["M15<br/>Clean & scale"]
+  M11 --> V17["v1.7<br/>Quality & trust"] --> M12["M12<br/>Workbooks"] --> M13["M13<br/>Notebooks<br/>& reports"] --> M14["M14<br/>Opt-in assistant"] --> M15["M15<br/>Clean & scale"]
 ```
 
 Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a large file without writing SQL, and a modern editor for those who do. Version 2.0 (M12–M15) makes work repeatable: keep an analysis as a file and re-run it on next month's export. Everything stays in the browser, with no backend and no account.
@@ -145,6 +145,19 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 **Waiting for an upstream release:** no DuckDB 2.0-based DuckDB-wasm build has been published on npm, so the engine upgrade, the lambda rewrite and the stored-dataset check move to a later release,, with exact error positions for every mistake, which come from the 2.0 parser. v1.5 still runs on the 1.x engine.
 
 **Exit criteria:** every saved query, template and stored dataset from v1.x works after the upgrade; all performance budgets met. v1.5 was tagged with the editor items above; the upgrade gets its own release when the engine is published.
+
+## Version 1.7
+
+### v1.7: Quality and trust 🔜
+
+*Goal: the highest-quality release so far: no lost work, works on phones and tablets, and releases anyone can verify.*
+
+- No lost or confused work: separate query tabs per window ([#220](https://github.com/Karthik-beta/Blinkql/issues/220)), stable database table names after a reload ([#222](https://github.com/Karthik-beta/Blinkql/issues/222)), no stray pasted tables ([#223](https://github.com/Karthik-beta/Blinkql/issues/223)), sorts that apply to the result on screen ([#224](https://github.com/Karthik-beta/Blinkql/issues/224)), and reopening a closed tab ([#221](https://github.com/Karthik-beta/Blinkql/issues/221))
+- The workbench on phones and tablets ([#268](https://github.com/Karthik-beta/Blinkql/issues/268)), with a column menu button for touch screens ([#225](https://github.com/Karthik-beta/Blinkql/issues/225))
+- Clear everything Blinkql keeps on a device ([#269](https://github.com/Karthik-beta/Blinkql/issues/269)); an SBOM with each release and a documented way to verify it ([#270](https://github.com/Karthik-beta/Blinkql/issues/270))
+- CI you can trust: no flaky tests ([#271](https://github.com/Karthik-beta/Blinkql/issues/271)) and coverage with a floor ([#272](https://github.com/Karthik-beta/Blinkql/issues/272))
+
+**Exit criteria:** every item of the quality bar in the [Release Plan](Release-Plan-v1.7#quality-bar) is met; tracked in [#273](https://github.com/Karthik-beta/Blinkql/issues/273).
 
 ## Version 2.0
 
