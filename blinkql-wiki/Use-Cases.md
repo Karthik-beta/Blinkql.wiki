@@ -4,7 +4,133 @@ Concrete scenarios Blinkql is designed for. Example queries use DuckDB SQL; tabl
 
 ---
 
-## 1. Calculating OEE from an MES export
+## 1. Monthly revenue from an online-shop export
+
+**Who:** Shop owner, e-commerce or finance analyst
+
+**Situation:** The shop platform exports every order line: order ID, order date, customer email, status and amount. Two years of a busy shop runs past a million rows, beyond what Excel can open in a single sheet, and the file holds customer details that shouldn't go into a third-party tool.
+
+**Today:** The export gets cut into date ranges, and each month's total is summed by hand.
+
+**With Blinkql:** Drop the export, total it by month and chart the result. The customer data never leaves the laptop.
+
+```sql
+SELECT
+  date_trunc('month', order_date)                 AS month,
+  COUNT(DISTINCT order_id)                        AS orders,
+  SUM(amount) FILTER (WHERE status <> 'refunded') AS revenue
+FROM orders
+GROUP BY month
+ORDER BY month;
+```
+
+---
+
+## 2. Validating a data-migration file before go-live
+
+**Who:** Implementation, onboarding or support engineer
+
+**Situation:** Before importing a client's 300,000-row asset master into a new system, the file needs checking for duplicate keys, missing mandatory fields and references to locations that don't exist. The file is client data covered by an NDA, so it can't go into third-party tools.
+
+**With Blinkql:** One-click profiling plus a few checks, entirely on the engineer's machine.
+
+```sql
+-- Column profile: types, min/max, distinct counts, null percentage
+SUMMARIZE asset_master;
+
+-- Duplicate keys that would fail the import
+SELECT asset_tag, COUNT(*) AS occurrences
+FROM asset_master
+GROUP BY asset_tag
+HAVING COUNT(*) > 1;
+
+-- Assets pointing at locations that don't exist
+SELECT a.*
+FROM asset_master a
+ANTI JOIN locations l ON a.location_code = l.location_code;
+```
+
+---
+
+## 3. Incident triage on a log export
+
+**Who:** Backend or support engineer
+
+**Situation:** A customer sends a large JSON-lines log export from their environment. The contract doesn't allow uploading it to a hosted log platform, and the file is too big for a text editor.
+
+**With Blinkql:** Find the error spike and the slowest endpoints in minutes.
+
+```sql
+-- Errors per minute
+SELECT
+  date_trunc('minute', ts)                AS minute,
+  COUNT(*) FILTER (WHERE level = 'error') AS errors,
+  COUNT(*)                                AS total
+FROM read_json('app-logs.jsonl')
+GROUP BY minute
+ORDER BY minute;
+
+-- Slowest endpoints by p95 latency
+SELECT
+  endpoint,
+  COUNT(*)                         AS requests,
+  quantile_cont(latency_ms, 0.95)  AS p95_ms
+FROM read_json('app-logs.jsonl')
+GROUP BY endpoint
+ORDER BY p95_ms DESC
+LIMIT 20;
+```
+
+---
+
+## 4. Carrier performance from a transport export
+
+**Who:** Logistics or supply-chain analyst
+
+**Situation:** The monthly carrier review needs on-time delivery and cost per kg by carrier and lane. The transport management system exports shipments with customer names and addresses, so the file can't go into a cloud tool.
+
+**With Blinkql:** Open the export (CSV or Excel), choose the *On-time delivery by carrier* template and map its columns, or write the query directly:
+
+```sql
+SELECT
+  carrier,
+  count(delivered_date) AS delivered,
+  round(100 * count(*) FILTER (WHERE delivered_date <= promised_date)
+    / count(delivered_date), 1) AS on_time_pct
+FROM shipments
+GROUP BY carrier
+ORDER BY on_time_pct;
+```
+
+Save the result and its chart as an HTML report for the review, or export it to Excel, and the shipment data stays on the analyst's laptop.
+
+---
+
+## 5. Inspecting a remote Parquet file without downloading it
+
+**Who:** Data engineer
+
+**Situation:** A multi-gigabyte Parquet file sits in object storage. Before wiring it into a pipeline, the engineer wants its schema, row-group layout and a quick distribution of one column.
+
+**With Blinkql:** Query the URL directly. DuckDB-wasm reads the file footer and only the byte ranges it needs. (The host must allow CORS and HTTP range requests.)
+
+```sql
+-- Schema
+DESCRIBE SELECT * FROM 'https://data.example.com/exports/events.parquet';
+
+-- Row groups, sizes and compression from the file footer
+SELECT * FROM parquet_metadata('https://data.example.com/exports/events.parquet');
+
+-- Reads only the event_type column
+SELECT event_type, COUNT(*) AS n
+FROM 'https://data.example.com/exports/events.parquet'
+GROUP BY event_type
+ORDER BY n DESC;
+```
+
+---
+
+## 6. Calculating OEE from an MES export
 
 **Who:** Production or process engineer
 
@@ -32,7 +158,7 @@ ORDER BY oee ASC;
 
 ---
 
-## 2. Downtime Pareto and MTTR for maintenance reviews
+## 7. Downtime Pareto and MTTR for maintenance reviews
 
 **Who:** Maintenance manager
 
@@ -67,7 +193,7 @@ ORDER BY mttr_min DESC;
 
 ---
 
-## 3. Shift reports when the night shift crosses midnight
+## 8. Shift reports when the night shift crosses midnight
 
 **Who:** Shift supervisor or plant HR
 
@@ -91,7 +217,7 @@ ORDER BY production_day, shift;
 
 ---
 
-## 4. Reconciling ERP and MES exports
+## 9. Reconciling ERP and MES exports
 
 **Who:** Stores or inventory controller, plant accountant
 
@@ -128,123 +254,19 @@ ORDER BY abs(qty_issued - qty_consumed) DESC;
 
 ---
 
-## 5. Validating a data-migration file before go-live
-
-**Who:** Implementation, onboarding or support engineer
-
-**Situation:** Before importing a client's 300,000-row asset master into a new system, the file needs checking for duplicate keys, missing mandatory fields and references to locations that don't exist. The file is client data covered by an NDA, so it can't go into third-party tools.
-
-**With Blinkql:** One-click profiling plus a few checks, entirely on the engineer's machine.
-
-```sql
--- Column profile: types, min/max, distinct counts, null percentage
-SUMMARIZE asset_master;
-
--- Duplicate keys that would fail the import
-SELECT asset_tag, COUNT(*) AS occurrences
-FROM asset_master
-GROUP BY asset_tag
-HAVING COUNT(*) > 1;
-
--- Assets pointing at locations that don't exist
-SELECT a.*
-FROM asset_master a
-ANTI JOIN locations l ON a.location_code = l.location_code;
-```
-
----
-
-## 6. Inspecting a remote Parquet file without downloading it
-
-**Who:** Data engineer
-
-**Situation:** A multi-gigabyte Parquet file sits in object storage. Before wiring it into a pipeline, the engineer wants its schema, row-group layout and a quick distribution of one column.
-
-**With Blinkql:** Query the URL directly. DuckDB-wasm reads the file footer and only the byte ranges it needs. (The host must allow CORS and HTTP range requests.)
-
-```sql
--- Schema
-DESCRIBE SELECT * FROM 'https://data.example.com/exports/events.parquet';
-
--- Row groups, sizes and compression from the file footer
-SELECT * FROM parquet_metadata('https://data.example.com/exports/events.parquet');
-
--- Reads only the event_type column
-SELECT event_type, COUNT(*) AS n
-FROM 'https://data.example.com/exports/events.parquet'
-GROUP BY event_type
-ORDER BY n DESC;
-```
-
----
-
-## 7. Incident triage on a log export
-
-**Who:** Backend or support engineer
-
-**Situation:** A customer sends a large JSON-lines log export from their environment. The contract doesn't allow uploading it to a hosted log platform, and the file is too big for a text editor.
-
-**With Blinkql:** Find the error spike and the slowest endpoints in minutes.
-
-```sql
--- Errors per minute
-SELECT
-  date_trunc('minute', ts)                AS minute,
-  COUNT(*) FILTER (WHERE level = 'error') AS errors,
-  COUNT(*)                                AS total
-FROM read_json('app-logs.jsonl')
-GROUP BY minute
-ORDER BY minute;
-
--- Slowest endpoints by p95 latency
-SELECT
-  endpoint,
-  COUNT(*)                         AS requests,
-  quantile_cont(latency_ms, 0.95)  AS p95_ms
-FROM read_json('app-logs.jsonl')
-GROUP BY endpoint
-ORDER BY p95_ms DESC
-LIMIT 20;
-```
-
----
-
-## 8. Carrier performance from a transport export
-
-**Who:** Logistics or supply-chain analyst
-
-**Situation:** The monthly carrier review needs on-time delivery and cost per kg by carrier and lane. The transport management system exports shipments with customer names and addresses, so the file can't go into a cloud tool.
-
-**With Blinkql:** Open the export (CSV or Excel), choose the *On-time delivery by carrier* template and map its columns, or write the query directly:
-
-```sql
-SELECT
-  carrier,
-  count(delivered_date) AS delivered,
-  round(100 * count(*) FILTER (WHERE delivered_date <= promised_date)
-    / count(delivered_date), 1) AS on_time_pct
-FROM shipments
-GROUP BY carrier
-ORDER BY on_time_pct;
-```
-
-Save the result and its chart as an HTML report for the review, or export it to Excel, and the shipment data stays on the analyst's laptop.
-
----
-
-## 9. Teaching SQL with real data
+## 10. Teaching SQL with real data
 
 **Who:** Trainers, colleges, bootcamps, team leads onboarding analysts
 
 **Situation:** Lab machines are locked down, installing a database takes days of coordination, and toy datasets don't prepare learners for real work.
 
-**With Blinkql:** Share one link. Built-in sample datasets (manufacturing telemetry, breakdowns, shift data) load instantly, and exercises can be shared as query links that learners open and run.
+**With Blinkql:** Share one link. Built-in sample datasets load instantly, and exercises can be shared as query links that learners open and run.
 
 ---
 
 ## Pattern: share the analysis, not the data
 
-A quality head writes a rejection-analysis query (defect rate by machine, part and defect code) and sends the Blinkql link to five plants. Each plant opens the link, maps it to its own export and runs it locally. Everyone uses the same logic, and no plant's data is ever sent anywhere.
+A regional manager writes a refund-rate query (refunds by store, product and reason) and sends the Blinkql link to five stores. Each store opens the link, maps it to its own export and runs it locally. Everyone uses the same logic, and no store's data is ever sent anywhere. A quality head can do the same with a reject-rate query across five plants.
 
 ---
 

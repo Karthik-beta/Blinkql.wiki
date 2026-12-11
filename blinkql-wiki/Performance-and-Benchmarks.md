@@ -41,7 +41,7 @@ Results are always reported with the environment they came from.
 
 ## Datasets
 
-A deterministic generator (`bench/datasets`) creates synthetic manufacturing telemetry from a fixed seed, so everyone benchmarks identical data.
+A deterministic generator (`bench/datasets`) creates synthetic machine telemetry from a fixed seed, so everyone benchmarks identical data. It's just the test dataset; nothing in the benchmarks depends on factory data.
 
 | Size | Rows | Formats | Shapes |
 |---|---|---|---|

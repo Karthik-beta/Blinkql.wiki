@@ -6,12 +6,12 @@
 
 ## The problem: data lives in exports
 
-Organizations run on systems that export data: ERP, MES, HRMS, CRM, ticketing tools, IIoT gateways, application logs. When someone needs an answer the built-in reports don't give, the usual path is *export → open somewhere → analyze*. That "somewhere" is where things break down.
+Organizations run on systems that export data: online shops, web analytics, accounting and payroll, CRM, ERP, ticketing tools, factory systems, application logs. When someone needs an answer the built-in reports don't give, the usual path is *export → open somewhere → analyze*. That "somewhere" is where things break down.
 
 | Where people go | What goes wrong |
 |---|---|
 | **Spreadsheets** | Excel stops at 1,048,576 rows per sheet, and Google Sheets at 10 million cells per file. Lookups and pivots on large exports slow down or freeze. Joining two exports is painful. |
-| **Cloud BI tools** | They need licences, setup, and someone to model the data. Uploading payroll, attendance, production or customer data to a third-party service is often not allowed. |
+| **Cloud BI tools** | They need licences, setup, and someone to model the data. Uploading customer, payroll, sales or production data to a third-party service is often not allowed. |
 | **Python notebooks** | Powerful, but they need an environment, packages and programming skills that many of the people closest to the data don't have. |
 | **Desktop SQL tools** | They need installation, which on managed corporate laptops often means an IT ticket and a wait. |
 
@@ -36,7 +36,7 @@ I'm a software engineer who has spent the last few years building and deploying 
 
 Across dozens of customer deployments, one pattern kept repeating. Important operational questions (*Why did OEE drop on Line 3 last week? Which failure reason costs us the most downtime? Does the stores issue register reconcile with what production actually consumed?*) were very often answered from exported files, by capable people fighting tools that weren't built for the size or sensitivity of that data.
 
-Blinkql is the tool I wish those teams had: one that opens instantly, handles their real data volumes, and never asks them to send that data anywhere.
+The same pattern shows up wherever data lives in exports: shop orders, website analytics, finance and logistics. Blinkql is the tool I wish all those teams had: one that opens instantly, handles their real data volumes, and never asks them to send that data anywhere.
 
 It's also a deliberate deep dive into browser performance engineering. Keeping a UI smooth while a WebAssembly engine crunches millions of rows touches every layer: threading, memory, data formats, rendering and network. I'm building it in the open and documenting each optimization with reproducible benchmarks, so others can learn from (and challenge) the numbers.
 

@@ -15,10 +15,10 @@ This page defines how Blinkql looks, moves, behaves and speaks, and explains why
 
 If you read nothing else:
 
-1. **Calm grey, colour with meaning.** Surfaces are a slightly green "machine grey", taken from the paint used on factory control cabinets. Colour appears only when it means something.
+1. **Calm grey, colour with meaning.** Surfaces are a slightly green "machine grey", taken from the paint used on industrial control cabinets. Colour appears only when it means something.
 2. **Signal blue marks what you can act on.** That's the Run button, links, focus and selection, and nothing else.
 3. **One living signal, the lamp.** The dot on the "i" in the logo is the engine's status lamp. It blinks while a query runs and flashes once when results arrive.
-4. **Type built to be told apart.** Atkinson Hyperlegible Next and Mono make `B10O1` and `B1001` look different, which matters in factory data.
+4. **Type built to be told apart.** Atkinson Hyperlegible Next and Mono make `B10O1` and `B1001` look different, which matters in order numbers, part codes and IDs.
 5. **Dense, docked and keyboard-first,** built from shadcn/ui components with the compact *Mira* style.
 6. **Motion only explains a change.** Nothing moves for decoration, and every animation respects reduced-motion settings.
 7. **Checked, not guessed.** Every colour pair was checked by script against WCAG 2.2 AA and simulated for colour blindness. The numbers are on this page.
@@ -52,12 +52,12 @@ If you read nothing else:
 
 | Person | Arrives with | Needs from the interface |
 |---|---|---|
-| Production or process engineer | A 1–2 million row MES export | Speed, and numbers that line up for comparison |
-| Maintenance manager | A breakdown log | A chart clear enough to show at the weekly review |
-| Shift supervisor or plant HR | Attendance data with personal details | Visible reassurance that nothing is uploaded |
-| Stores or inventory controller | Two exports that should agree | Differences that stand out from thousands of matching rows |
+| Shop owner or finance analyst | A million-row order export with customer details | Speed, numbers that line up for comparison, and visible reassurance that nothing is uploaded |
 | Implementation engineer | A client master file under NDA | Fast profiling and exact values, such as NULL vs empty |
 | Data or backend engineer | Remote Parquet, JSON logs | Density, keyboard speed, real SQL |
+| Logistics analyst | A transport export | A chart clear enough to show at the monthly review |
+| Anyone reconciling two systems | Two exports that should agree | Differences that stand out from thousands of matching rows |
+| Factory engineer or supervisor | An MES export, a breakdown log, attendance data | Clear charts for the weekly review, and personal data that stays local |
 | Learner or trainer | A shared link | A first screen that says what to do next |
 
 **Where it's used, and what that requires:**
@@ -65,10 +65,10 @@ If you read nothing else:
 | Condition | Design consequence |
 |---|---|
 | Managed Windows laptops at 1366×768, or 1920×1080 at 125% scaling | Desktop-first, works at 1280 CSS px wide, dense but legible. Supports Windows contrast themes (forced colours). |
-| Bright offices and shop-floor cabins | A real light theme with true contrast, not pale grey on white |
+| Bright offices, warehouses and shop floors | A real light theme with true contrast, not pale grey on white |
 | Long sessions (reconciliation, month-end) | Calm surfaces, no decorative motion, and a dark theme designed as an equal |
 | Review meetings on a projector | Charts that survive a washed-out projector: strong lightness contrast and direct labels |
-| Sensitive data: payroll, attendance, client NDAs | Privacy reassurance at the moments people worry, not hidden in a policy page |
+| Sensitive data: customer records, payroll, client NDAs | Privacy reassurance at the moments people worry, not hidden in a policy page |
 | Codes like `B10O1`, `B1001`, `E1042` | A typeface that can't confuse 0 with O, or 1 with l and I |
 
 ---
@@ -85,7 +85,7 @@ Operators work in front of these screens for twelve-hour shifts and spot a fault
 
 Blinkql takes that **discipline** and leaves out the **look**: no bevels, no 3D gauges, no 1990s grey. Here's why it fits:
 
-1. **It comes from the product's own world.** Blinkql's users already know this visual language from their plants. It feels professional to them, not borrowed.
+1. **It's proven.** Control-room screens are built for reading dense data for hours without mistakes, which is what working through a large export asks for.
 2. **It puts the data first.** When the interface is quiet, the numbers and charts are the loudest thing on screen.
 3. **It earns trust.** People bringing payroll or NDA data want a tool that feels precise and serious. A playful one doesn't feel safe.
 4. **It lasts all day.** Low-glare greys and very little motion reduce fatigue during long sessions.
@@ -178,7 +178,7 @@ If a new colour doesn't fit one of these four kinds, it doesn't belong in the in
 
 **Why:**
 
-- **It comes from the factory.** The hue is derived from **RAL 7035 "light grey"**, the standard paint on control cabinets, electrical enclosures and machine guards. Measured, RAL 7035 sits at hue ≈ 152° with chroma ≈ 0.008. Blinkql's users stand next to this colour every day.
+- **It comes from the control cabinet.** The hue is derived from **RAL 7035 "light grey"**, the standard paint on control cabinets, electrical enclosures and machine guards. Measured, RAL 7035 sits at hue ≈ 152° with chroma ≈ 0.008.
 - **It isn't a default.** A trace of green makes the grey read as painted metal rather than `#F5F5F5`. It also avoids the cream and beige "paper" look that many generated interfaces fall back on.
 - **Two surfaces, one job each.** The *chrome* (top bar, sidebar, toolbars, grid header) is a step darker than the *work surface* (editor, grid, charts). Your eye lands on the work, and the chrome recedes, as ISA-101 intends.
 - **Dark mode is machine grey at night, not black.** The work surface is `#1E211F`. Pure black behind light text causes halation (letters appear to glow and smear), especially for people with astigmatism. Dark grey also leaves room to show elevation by making floating layers lighter.
@@ -204,7 +204,7 @@ If a new colour doesn't fit one of these four kinds, it doesn't belong in the in
 
 **Why:**
 
-- **On the shop floor, blue already means "do this".** ISO 3864 and ISO 7010 use blue for *mandatory action* signs (wear goggles, read the manual). Blinkql borrows that meaning: blue marks what you can act on.
+- **On safety signs, blue already means "do this".** ISO 3864 and ISO 7010 use blue for *mandatory action* signs (wear goggles, read the manual). Blinkql borrows that meaning: blue marks what you can act on.
 - **It doesn't collide with status colours.** Red, amber and green are reserved for system state, and blue is the one strong hue left free.
 - **It holds up for colour-blind people.** The common red–green deficiencies (protanopia and deuteranopia) leave blue distinguishable.
 - **It passes contrast both ways.** Light mode reaches 5.86:1 as link text and 5.86:1 behind white button text. Dark mode reaches 6.93:1 and 7.72:1.
@@ -249,7 +249,7 @@ Charts follow the same principle as the interface: grey first, with colour only 
 | Chart situation | Colour rule | Why |
 |---|---|---|
 | **One measure** (most charts) | Bars and lines use `--data-ink`, a blue-tinted graphite. Emphasis comes from *de-emphasising* everything else with `--data-ink-muted`. | One measure doesn't need a hue. In a Pareto chart, the vital few stay dark and the trivial many fade, which is clear to everyone, including on a washed-out projector. |
-| **Categories** (one line per machine) | `--chart-1` to `--chart-6`, always in that order. If there are more than six categories, group the rest as "Other" in `--data-ink-muted`. | The order was chosen to keep the first few colours as far apart as possible (below). Beyond six hues, no palette stays distinguishable for colour-blind viewers while also meeting 3:1 contrast. |
+| **Categories** (one line per region or product) | `--chart-1` to `--chart-6`, always in that order. If there are more than six categories, group the rest as "Other" in `--data-ink-muted`. | The order was chosen to keep the first few colours as far apart as possible (below). Beyond six hues, no palette stays distinguishable for colour-blind viewers while also meeting 3:1 contrast. |
 | **One quantity, low to high** (heatmaps, density) | The sequential blue ramp | Lightness carries the value, and lightness survives every colour-vision deficiency |
 | **Above and below a midpoint** (stock variance, plan vs actual) | The diverging brown–blue ramp with a grey middle | Brown and blue stay distinguishable in all three common colour-vision deficiencies. A red–green ramp would fail for about 1 in 12 men. |
 | **Targets and thresholds** | A dashed `--data-reference` line *with a text label* | A threshold is information, so it gets words |
@@ -337,7 +337,7 @@ Every pair that carries text or meaning was checked with the WCAG 2.x contrast f
 
 **Choice:** **Atkinson Hyperlegible Next** for the interface and data, and **Atkinson Hyperlegible Mono** for SQL and code. Both come from the Braille Institute, were released in 2025 and are free under the OFL.
 
-**Why.** Blinkql's data is full of codes: part numbers, asset tags, employee IDs, machine names. Misreading one code during a reconciliation is a real error with real cost. We compared three candidates on the same text, the comparison shown above:
+**Why.** Blinkql's data is full of codes: order numbers, SKUs, part numbers, account and employee IDs. Misreading one code during a reconciliation is a real error with real cost. We compared three candidates on the same text, the comparison shown above:
 
 | Criterion | Atkinson Hyperlegible Next and Mono | IBM Plex Sans and Mono | Archivo |
 |---|---|---|---|
@@ -409,17 +409,17 @@ Large type is used rarely, only for empty states, onboarding and the landing pag
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ blinkql │ production_log.parquet ▾           Local only  [Search… Ctrl K] ◐ ? │ top bar 44
+│ blinkql │ orders.parquet ▾                   Local only  [Search… Ctrl K] ◐ ? │ top bar 44
 ├────────────┬─────────────────────────────────────────────────────────────────┤
-│ Tables     │ OEE by machine │ Downtime Pareto │ +        Format  [▶ Run Ctrl↵]│ query tabs 36
-│ ▾ prod_log │ 1  WITH daily AS (                                              │
-│   T mach…  │ 2    SELECT …                                    SQL editor     │
-│   # run_…  │                                                                 │
-│ ▸ breakdo… ├─────────────────────────────────────────────────────────────────┤ ← drag to resize
+│ Tables     │ Revenue by store │ Refunds by reason │ +    Format  [▶ Run Ctrl↵]│ query tabs 36
+│ ▾ orders   │ 1  WITH monthly AS (                                            │
+│   T stor…  │ 2    SELECT …                                    SQL editor     │
+│   # amou…  │                                                                 │
+│ ▸ custome… ├─────────────────────────────────────────────────────────────────┤ ← drag to resize
 │            │ Results  Chart  Profile              ● 40 rows in 212 ms  Export│ results bar 40
-│ Saved      │ #  machine_id   shift_date    availability   quality       oee  │ grid header 44
-│ queries    │ 1  PRS-03       2026-10-06           0.612     0.951     0.509  │ rows 28
-│            │ 2  CNC-12       2026-10-05           0.688     0.968     0.601  │
+│ Saved      │ #  store_id     month         orders       revenue    refunds   │ grid header 44
+│ queries    │ 1  LDN-03       2026-10        1,204     48,310.50      0.031   │ rows 28
+│            │ 2  MAN-12       2026-10          987     39,122.00      0.024   │
 │ [Add file] │ …                                                               │
 └────────────┴─────────────────────────────────────────────────────────────────┘
   sidebar 248 (resizable 200–400, collapsible)
@@ -534,7 +534,7 @@ There are exactly three exceptions, all required by the [Architecture](Architect
 | Variant | Use | Example |
 |---|---|---|
 | `default` (signal blue) | The one main action in a view | Run, Choose file |
-| `outline` | Secondary actions that need a clear edge | Stop, Use shift_date, Open a URL |
+| `outline` | Secondary actions that need a clear edge | Stop, Use order_date, Open a URL |
 | `secondary` | Supporting actions in toolbars | Save query |
 | `ghost` | Low-emphasis and repeated actions | Format, Export, Open |
 | `destructive` | Removing something you can't get back | Delete file |
@@ -661,7 +661,7 @@ Errors follow the alarm pattern: what happened, where, and what to do. They stay
 |---|---|---|
 | Integers and decimals | Browser locale grouping, tabular figures, right-aligned: `1,048,576` (en-US), `10,48,576` (en-IN) | People read numbers best in their own convention, including Indian lakh grouping |
 | Decimals | As stored, up to a user-set precision (default 6 significant digits) | Never round silently. The tooltip shows the full value. |
-| Dates | `2026-10-06` (ISO 8601), always | `04/05/2026` means April in one plant and May in another |
+| Dates | `2026-10-06` (ISO 8601), always | `04/05/2026` means April in one office and May in another |
 | Timestamps | `2026-10-06 06:00:00`, plus the zone when the type carries one | The same ambiguity problem, across time zones |
 | NULL | `NULL` in muted italic Mono | Must be clearly different from an empty string |
 | Empty string | An empty cell; the tooltip shows `''` | |
@@ -700,8 +700,8 @@ One word per idea, used everywhere. The button, the tooltip, the shortcut list a
 
 ### 10.3 Patterns
 
-- **Buttons** start with a verb, use one to three words, are in sentence case and have no full stop: "Run", "Choose file", "Use shift_date", "Restart engine".
-- **Errors** say what happened, then what to do, with no "Error:" prefix and no apology: "Column “shift_dt” doesn’t exist in production_log. Did you mean shift_date?"
+- **Buttons** start with a verb, use one to three words, are in sentence case and have no full stop: "Run", "Choose file", "Use order_date", "Restart engine".
+- **Errors** say what happened, then what to do, with no "Error:" prefix and no apology: "Column “order_dt” doesn’t exist in orders. Did you mean order_date?"
 - **Empty states** are an invitation: a headline naming the action, one line explaining it, and a verb button. For example: "Drop a file to start", then "Choose file".
 - **Confirmations** use the past tense of the button's verb: Save query → "Query saved"; Export → "Exported 40 rows".
 - **Numbers in copy** use digits and the same formatting as the grid: "18,402 rows", not "eighteen thousand rows".
@@ -710,10 +710,10 @@ One word per idea, used everywhere. The button, the tooltip, the shortcut list a
 
 | Engine or generic message | Blinkql says |
 |---|---|
-| `Binder Error: Referenced column "shift_dt" not found in FROM clause! Candidate bindings: "production_log.shift_date"` | Column “shift_dt” doesn’t exist in production_log. Did you mean shift_date? **[Use shift_date]** |
+| `Binder Error: Referenced column "order_dt" not found in FROM clause! Candidate bindings: "orders.order_date"` | Column “order_dt” doesn’t exist in orders. Did you mean order_date? **[Use order_date]** |
 | `Out of Memory Error: failed to allocate data of size 512.0 MiB` | The query needed more memory than this tab has. The engine has restarted. **[Add a LIMIT] [Convert to Parquet]** |
 | `HTTP 0: Failed to fetch` (remote file) | Couldn’t read the file at that URL. Its host may not allow other sites to read it (CORS). **[How to allow CORS]** |
-| "Upload successful!" | *(not applicable: nothing is uploaded)* "production_log.parquet is ready to query" |
+| "Upload successful!" | *(not applicable: nothing is uploaded)* "orders.parquet is ready to query" |
 | "No data" | "No rows match this query. Try removing a filter." |
 
 ---
@@ -744,10 +744,10 @@ Design-side commitments for goal **G6** and WCAG 2.2 AA on core flows:
 The product *is* the marketing: Blinkql's strongest pitch is watching a 1.7 million row file answer in milliseconds.
 
 - **README header:** the animated wordmark, one line ("Queries in the blink of an eye"), then a light and dark screenshot pair using `<picture>`, so GitHub shows the one that matches the viewer's theme.
-- **Landing page** (M0, [#72](https://github.com/Karthik-beta/Blinkql/issues/72)): the hero is the working product with a sample factory file preloaded, not an illustration. The headline is set in Hero (Display on smaller screens) with the lamp as its full stop, and the lamp blinks once when the sample query returns. Until the engine arrives in M1, the hero is a replay of the workbench built with the real tokens, labelled as a preview, and the page says plainly that Blinkql is a work in progress and invites contributors. The replay is the page's one motion sequence; nothing else moves on its own.
+- **Landing page** (M0, [#72](https://github.com/Karthik-beta/Blinkql/issues/72)): the hero is the working product with a sample file preloaded, not an illustration. The headline is set in Hero (Display on smaller screens) with the lamp as its full stop, and the lamp blinks once when the sample query returns. Until the engine arrives in M1, the hero is a replay of the workbench built with the real tokens, labelled as a preview, and the page says plainly that Blinkql is a work in progress and invites contributors. The replay is the page's one motion sequence; nothing else moves on its own.
 - **Social preview card** (1280 × 640): the wordmark, the one-line pitch, and a cropped workbench showing the "rows in ms" readout.
 - **Profile banner** (1500 × 500), **brand sheet** and **slide template**: same rules. They use two quiet recurring elements: a field of unlit lamps, and a timing strip that spells *blinkql* in Morse code. All of them are in [`brand/`](https://github.com/Karthik-beta/Blinkql/tree/main/brand).
-- **Screenshot rules:** use realistic synthetic factory data, never lorem ipsum or real customer data. Always show the timing readout, and pair light with dark.
+- **Screenshot rules:** use realistic synthetic data, such as shop orders or website events, never lorem ipsum or real customer data. Always show the timing readout, and pair light with dark.
 - **Never** stock photos of people looking at dashboards, 3D renders or gradient blobs.
 
 ---

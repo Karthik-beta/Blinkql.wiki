@@ -9,7 +9,7 @@ Thanks for your interest in Blinkql! Contributions of every size are welcome, an
 | 🐛 | **Report bugs** | Open an [issue](https://github.com/Karthik-beta/Blinkql/issues) with steps to reproduce, your browser and, if possible, a small sample file (synthetic data only) |
 | 💡 | **Suggest features and use cases** | Start a thread in [Discussions](https://github.com/Karthik-beta/Blinkql/discussions) |
 | 📊 | **Run benchmarks on your hardware** | Follow [Performance & Benchmarks](Performance-and-Benchmarks#run-the-benchmarks-yourself) and submit your results |
-| 🏭 | **Contribute sample datasets and templates** | Share realistic *synthetic* datasets and analysis templates from your field: manufacturing, logistics, retail, finance, healthcare operations |
+| 🗂️ | **Contribute sample datasets and templates** | Share realistic *synthetic* datasets and analysis templates from your field: retail and e-commerce, finance, web analytics, logistics, healthcare operations, manufacturing |
 | 🧑‍💻 | **Write code** | Pick an issue labelled `good first issue` or `help wanted` |
 | 📝 | **Improve documentation** | Fix unclear wiki pages, add examples, write tutorials |
 | ♿ | **Review accessibility** | Test with a keyboard or screen reader and report what's hard to use |

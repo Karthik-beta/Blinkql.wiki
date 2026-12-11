@@ -189,7 +189,8 @@ Not committed. Open for discussion and contributions:
 - **"Open with Blinkql"** from the file manager, and remembering a folder of exports (Chromium only)
 - **Grouping near-duplicate values**, such as customer or carrier names spelt differently
 - **The results grid as a standalone, embeddable package**
-- **More template packs**: retail, finance, workforce analytics
+- **General sample data and templates**: online-shop orders, website events and SaaS subscriptions, with revenue by month, a conversion funnel, and MRR and churn. The factory samples and templates stay as one group among them
+- **More template packs**: finance, workforce analytics
 - **Excel import, next steps**: choosing a sheet, and columns that mix numbers and text
 
 ## Not planned

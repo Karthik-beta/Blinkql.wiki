@@ -17,14 +17,14 @@ Powered by [DuckDB-wasm](https://github.com/duckdb/duckdb-wasm) and [Apache Arro
 
 ## Why Blinkql?
 
-A huge amount of operational data lives in exports: CSVs from ERP and MES systems, attendance logs, sensor dumps, application logs. Getting answers from those files usually means stretching a spreadsheet past its limits, waiting on someone else's BI setup, or uploading sensitive data to a third-party service.
+A huge amount of everyday data lives in exports: online-shop orders, website analytics, finance and payroll exports, CRM and ERP reports, shipment records, application logs. Getting answers from those files usually means stretching a spreadsheet past its limits, waiting on someone else's BI setup, or uploading sensitive data to a third-party service.
 
 Blinkql takes a different route:
 
 - **⚡ Fast.** A columnar analytical engine compiled to WebAssembly, results moved as Apache Arrow, and rendering that only draws what's on screen. Every optimization is benchmarked and published.
 - **🔒 Private by architecture.** There is no backend. Your files are read by your browser and never leave your device.
 - **🪶 Zero setup.** It's a URL. It works on managed machines where installing software needs approval.
-- **🏭 Built for operations data.** More than a generic SQL console: ready-made analyses for OEE, downtime Pareto, shift reporting and data reconciliation.
+- **🧰 More than a SQL console.** Group, combine, profile and chart without writing SQL, plus ready-made analyses such as two-file reconciliation, data-quality checks, delivery performance and factory OEE.
 
 Read more in [Vision & Motivation](Vision-and-Motivation) and [Market Gap & Positioning](Market-Gap-and-Positioning).
 

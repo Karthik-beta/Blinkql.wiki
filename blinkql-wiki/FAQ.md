@@ -10,7 +10,7 @@ It depends on your machine, the file format and the query. The engine's memory i
 CSV (and other delimited text), Excel (`.xlsx`, first sheet), Parquet, JSON / JSON Lines and DuckDB database files (`.duckdb`, opened read-only, each table listed) and SQLite databases (`.sqlite`, `.sqlite3`, each table copied in). CSV, Parquet and JSON can also be read from remote URLs, and cells copied from a spreadsheet can be pasted in as a new table. The older `.xls` format isn't supported: save it as `.xlsx` first.
 
 ### Do I need to know SQL?
-SQL unlocks everything, but it isn't required for common tasks. You can sort, filter and search results from the grid, group and summarise a table, and combine two tables by picking columns; Blinkql writes the SQL into the editor so you can see and keep it. One-click profiling, a chart builder and ready-made templates (OEE, downtime Pareto, reconciliation, on-time delivery and more) cover the rest.
+SQL unlocks everything, but it isn't required for common tasks. You can sort, filter and search results from the grid, group and summarise a table, and combine two tables by picking columns; Blinkql writes the SQL into the editor so you can see and keep it. One-click profiling, a chart builder and ready-made templates (two-file reconciliation, data-quality checks, on-time delivery, OEE and more) cover the rest.
 
 ### Can I export results to Excel?
 Yes. Results export as Excel (`.xlsx`), CSV, Parquet, JSON or NDJSON. An Excel sheet holds at most 1,048,576 rows; for a larger result Blinkql offers CSV or Parquet instead.
@@ -19,7 +19,7 @@ Yes. Results export as Excel (`.xlsx`), CSV, Parquet, JSON or NDJSON. An Excel s
 DuckDB is a fast, in-process analytical database with a rich SQL dialect and native readers for CSV, Parquet and JSON. Its WebAssembly build, DuckDB-wasm, brings that engine to the browser.
 
 ### How is Blinkql different from DuckDB's own web shell or other online SQL playgrounds?
-Those prove the engine works in a browser and focus on the query console. Blinkql is a full workbench built around it: a results grid engineered for millions of rows, charts, schema browsing and profiling, local persistence, operations-focused templates, and openly published performance work.
+Those prove the engine works in a browser and focus on the query console. Blinkql is a full workbench built around it: a results grid engineered for millions of rows, charts, schema browsing and profiling, local persistence, ready-made templates, and openly published performance work.
 
 ### Is Blinkql affiliated with DuckDB?
 No. Blinkql is an independent open-source project built on DuckDB-wasm. It is not affiliated with or endorsed by DuckDB Labs or the DuckDB Foundation.
