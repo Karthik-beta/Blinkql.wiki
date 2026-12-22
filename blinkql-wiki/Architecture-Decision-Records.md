@@ -207,7 +207,7 @@ Significant technical decisions are recorded here so contributors can see not on
 **Context.** People deciding whether to trust Blinkql with their files can't easily check that the site and the releases were built from this repository, or who has the right to contribute what. The project has one maintainer, so any trust has to come from automation and public records rather than from people vouching.
 
 **Decision.**
-- Each release's built app is archived and given a signed build provenance attestation (Sigstore, through `actions/attest-build-provenance`) in the release workflow, attached to the release ([#259](https://github.com/Karthik-beta/Blinkql/pull/259)). v1.7 adds an SBOM and documents `gh attestation verify` ([#270](https://github.com/Karthik-beta/Blinkql/issues/270)).
+- Each release's built app is archived and given a signed build provenance attestation (Sigstore, through `actions/attest-build-provenance`) in the release workflow, attached to the release ([#259](https://github.com/Karthik-beta/Blinkql/pull/259)). Since v1.7.0 each release also has a signed SPDX SBOM, and [SECURITY.md](https://github.com/Karthik-beta/Blinkql/blob/main/SECURITY.md) documents `gh attestation verify` ([#270](https://github.com/Karthik-beta/Blinkql/issues/270)).
 - Every GitHub Action is pinned to a full commit SHA, workflows default to read-only tokens, and production deploys only from CI-passed commits on `main`.
 - Every commit carries a Developer Certificate of Origin sign-off from its author, checked on each pull request and by a commit hook ([#267](https://github.com/Karthik-beta/Blinkql/pull/267)).
 - OpenSSF Scorecard runs on every change to `main`, and the OpenSSF Best Practices answers are kept current.
@@ -218,7 +218,7 @@ Significant technical decisions are recorded here so contributors can see not on
 - *npm provenance:* Blinkql isn't published to npm.
 
 **Consequences.**
-- ➕ Anyone can check where a release came from, and what it contains once the SBOM lands, without trusting the maintainer's word.
+- ➕ Anyone can check where a release came from, and what it contains, without trusting the maintainer's word.
 - ➕ Every contribution has an explicit, public statement of its origin and licence.
 - ➖ Contributors must sign off their commits (`git commit -s`); forgotten sign-offs need a rebase.
 - ➖ The release workflow builds the app a second time to archive it.
@@ -227,7 +227,7 @@ Significant technical decisions are recorded here so contributors can see not on
 
 ## ADR-014: Each browser tab keeps its own query tabs
 
-**Status: accepted** on 2026-12-11, for [#220](https://github.com/Karthik-beta/Blinkql/issues/220) in v1.7.
+**Status: accepted** on 2026-12-11, for [#220](https://github.com/Karthik-beta/Blinkql/issues/220). Shipped in v1.7.0 ([#299](https://github.com/Karthik-beta/Blinkql/pull/299)).
 
 **Context.** Query tabs are saved to one `localStorage` key (`blinkql-tabs`) 300 ms after a change. With Blinkql open in two windows, the one that saves last wins, and after a reload the other window's tabs and SQL are gone without warning.
 

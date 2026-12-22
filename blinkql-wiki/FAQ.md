@@ -30,6 +30,15 @@ Not directly. Browsers can't open raw database connections. Export the data you 
 ### Does it work offline?
 Yes. Once you have opened the workbench, it works offline: it opens, imports local files and runs queries with no network.
 
+### Can I use Blinkql in two windows at once?
+Yes. Each browser tab keeps its own query tabs and gets them back after a reload. A new browser tab starts with a copy of the most recently saved set.
+
+### How do I clear everything Blinkql keeps on my device?
+Select **Clear all data on this device** below the table list or in **Commands**, then confirm. It deletes imported files, history, saved queries, query tabs and preferences. Files you exported aren't touched.
+
+### How do I check that a release is genuine?
+Each release has a signed build provenance attestation and an SBOM. [SECURITY.md](https://github.com/Karthik-beta/Blinkql/blob/main/SECURITY.md) shows how to verify both with `gh attestation verify`.
+
 ### Can I self-host Blinkql?
 Yes. `pnpm build` produces static files that can be served from any host that can set the cross-origin isolation headers described in [Tech Stack](Tech-Stack).
 

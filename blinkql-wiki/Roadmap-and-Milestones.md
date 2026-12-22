@@ -148,7 +148,7 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 
 ## Version 1.7
 
-### v1.7: Quality and trust 🔜
+### v1.7: Quality and trust ✅
 
 *Goal: the highest-quality release so far: no lost work, works on phones and tablets, and releases anyone can verify.*
 
@@ -157,7 +157,7 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 - Clear everything Blinkql keeps on a device ([#269](https://github.com/Karthik-beta/Blinkql/issues/269)); an SBOM with each release and a documented way to verify it ([#270](https://github.com/Karthik-beta/Blinkql/issues/270))
 - CI you can trust: no flaky tests ([#271](https://github.com/Karthik-beta/Blinkql/issues/271)) and coverage with a floor ([#272](https://github.com/Karthik-beta/Blinkql/issues/272))
 
-**Exit criteria:** every item of the quality bar in the [Release Plan](Release-Plan-v1.7#quality-bar) is met; tracked in [#273](https://github.com/Karthik-beta/Blinkql/issues/273).
+**Exit criteria:** every item of the quality bar in the [Release Plan](Release-Plan-v1.7#quality-bar) is met; tracked in [#273](https://github.com/Karthik-beta/Blinkql/issues/273). v1.7.0 was released on 2026-12-20, before every item was met; the rest are tracked for v1.7.1 in [#311](https://github.com/Karthik-beta/Blinkql/issues/311).
 
 ## Version 2.0
 
