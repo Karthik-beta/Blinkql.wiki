@@ -1,6 +1,6 @@
 # Release Plan: v1.7, Quality and trust
 
-**Status:** planned · **Target:** 2027-01-22 · **Tracking issue:** [#273](https://github.com/Karthik-beta/Blinkql/issues/273) · **Milestone:** [v1.7: Quality and trust](https://github.com/Karthik-beta/Blinkql/milestone/11)
+**Status:** released (v1.7.0 on 2026-12-20, v1.7.1 on 2026-12-22); the checks still open are in [#311](https://github.com/Karthik-beta/Blinkql/issues/311) · **Target:** 2027-01-22 · **Tracking issue:** [#273](https://github.com/Karthik-beta/Blinkql/issues/273) · **Milestone:** [v1.7: Quality and trust](https://github.com/Karthik-beta/Blinkql/milestone/11)
 
 v1.7 aims to be the highest-quality Blinkql release so far. It adds few features. Instead, it fixes the bugs that can lose or confuse work, makes the workbench fit on phones and tablets, lets anyone check that a release is what it claims to be, and makes CI a signal you can trust. It ships when the [quality bar](#quality-bar) is met, not on a date: the date moves before the bar does.
 
@@ -70,15 +70,15 @@ v1.7.0 ships only when all of these hold. The same list is on [#273](https://git
 
 ## Baseline
 
-| Measure | At the start (2026-12-11) | At release |
+| Measure | At the start (2026-12-11) | At release (v1.7.1, 2026-12-22) |
 |---|---|---|
-| OpenSSF Scorecard | 7.1 | |
-| OpenSSF Best Practices | passing (100%); Baseline Levels 1 and 2 met (100%) | |
-| Open CodeQL / Dependabot alerts | 0 / 0 | |
-| Unit tests | 979 passing | |
-| Initial JavaScript (gzipped) | workbench 243.3 kB of 250 kB, landing 2.5 kB of 5 kB, docs 1.0 kB of 5 kB | |
-| Coverage | recorded by [#272](https://github.com/Karthik-beta/Blinkql/issues/272) | |
-| Benchmarks | run at release: v1.6.1 and the candidate on the same day | |
+| OpenSSF Scorecard | 7.1 | 7.4 |
+| OpenSSF Best Practices | passing (100%); Baseline Levels 1 and 2 met (100%) | the same |
+| Open CodeQL / Dependabot alerts | 0 / 0 | 0 / 0; four Scorecard findings about the repository itself are open (Maintained, Code-Review, Branch-Protection, SAST) |
+| Unit tests | 979 passing | 1,075 passing |
+| Initial JavaScript (gzipped) | workbench 243.3 kB of 250 kB, landing 2.5 kB of 5 kB, docs 1.0 kB of 5 kB | workbench 247.6 kB, landing 2.5 kB, docs 1.0 kB |
+| Coverage | recorded by [#272](https://github.com/Karthik-beta/Blinkql/issues/272) | statements 89.9%, branches 85.3%, functions 86.9%, lines 91.4% |
+| Benchmarks | run at release: v1.6.1 and the candidate on the same day | queries and imports level; a result's first rows take about 5 ms longer to draw, so this item of the bar was missed ([#317](https://github.com/Karthik-beta/Blinkql/pull/317)) |
 
 ## Release checklist
 
