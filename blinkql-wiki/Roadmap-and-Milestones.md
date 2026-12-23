@@ -159,9 +159,21 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 
 **Exit criteria:** every item of the quality bar in the [Release Plan](Release-Plan-v1.7#quality-bar) is met; tracked in [#273](https://github.com/Karthik-beta/Blinkql/issues/273). v1.7.0 was released on 2026-12-20, before every item was met, and v1.7.1 on 2026-12-22 with most of the rest; what's left is in [#311](https://github.com/Karthik-beta/Blinkql/issues/311).
 
+## Version 1.8
+
+### v1.8: Contributed templates ✅
+
+*Goal: ship what contributors built, without waiting for workbooks.*
+
+- Three templates: hours worked per operator ([#232](https://github.com/Karthik-beta/Blinkql/issues/232)), defect Pareto ([#231](https://github.com/Karthik-beta/Blinkql/issues/231)), and freight spend by month and carrier ([#233](https://github.com/Karthik-beta/Blinkql/issues/233))
+- Shift+F10 shown as a way to open a column's menu ([#236](https://github.com/Karthik-beta/Blinkql/issues/236))
+- A shared query is still checked after a reload, and when run from Saved or History ([ADR-012](Architecture-Decision-Records#adr-012-ask-before-running-a-shared-query-that-reads-beyond-the-loaded-tables))
+
+Released on 2026-12-23.
+
 ## Version 2.0
 
-### M12: Workbooks 🔜
+### M12: Workbooks 🛠️
 
 *Goal: keep an analysis and re-run it on next month's file.*
 
