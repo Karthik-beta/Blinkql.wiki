@@ -12,7 +12,7 @@ flowchart LR
   M11 --> V17["v1.7<br/>Quality & trust"] --> M12["M12<br/>Workbooks"] --> M13["M13<br/>Notebooks<br/>& reports"] --> M14["M14<br/>Opt-in assistant"] --> M15["M15<br/>Clean & scale"]
 ```
 
-Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a large file without writing SQL, and a modern editor for those who do. Version 2.0 (M12–M15) makes work repeatable: keep an analysis as a file and re-run it on next month's export. Everything stays in the browser, with no backend and no account.
+Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a large file without writing SQL, and a modern editor for those who do. Version 1.9 (M12) makes work repeatable: keep an analysis as a file and re-run it on next month's export. Version 2.0 (M13–M15) builds on it with notebooks, an opt-in assistant and data clean-up. Everything stays in the browser, with no backend and no account.
 
 ## M0: Foundations ✅
 
@@ -142,7 +142,7 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 
 **Shipped in v1.5:** query tabs, `$name` query parameters, SQL formatting (Shift+Alt+F) and opening `.duckdb` database files read-only, with each table listed. Errors are underlined wherever the 1.x engine reports a position, as since v1.0. v1.5.1 added SQLite files (`.sqlite`, `.sqlite3`, or a `.db` file that's SQLite), read with sql.js and copied into the engine table by table.
 
-**Waiting for an upstream release:** no DuckDB 2.0-based DuckDB-wasm build has been published on npm, so the engine upgrade, the lambda rewrite and the stored-dataset check move to a later release,, with exact error positions for every mistake, which come from the 2.0 parser. v1.5 still runs on the 1.x engine.
+**Waiting for an upstream release:** no DuckDB 2.0-based DuckDB-wasm build has been published on npm, so the engine upgrade, the lambda rewrite and the stored-dataset check move to a later release, with exact error positions for every mistake, which come from the 2.0 parser. v1.5 still runs on the 1.x engine.
 
 **Exit criteria:** every saved query, template and stored dataset from v1.x works after the upgrade; all performance budgets met. v1.5 was tagged with the editor items above; the upgrade gets its own release when the engine is published.
 
@@ -171,7 +171,7 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 
 v1.8.0 was released on 2026-12-23. v1.8.1, the same day, fixes the workbench staying on "Starting engine…" on some first visits, mainly in private windows ([#327](https://github.com/Karthik-beta/Blinkql/pull/327)). v1.8.2, released on 2026-12-25, is a security update: a specially written share link could avoid the question asked before a shared query reads beyond the loaded tables ([#331](https://github.com/Karthik-beta/Blinkql/pull/331)).
 
-## Version 2.0
+## Version 1.9
 
 ### M12: Workbooks 🛠️
 
@@ -180,6 +180,10 @@ v1.8.0 was released on 2026-12-23. v1.8.1, the same day, fixes the workbench sta
 - A `.blinkql` workbook file, in plain readable text, holding several queries, chart settings, parameters and column mappings, never data
 - "Re-run on a new file": apply a workbook to a new export and match any renamed columns
 - Share a small workbook as a link, with a file download when the link gets too long
+
+**Exit criteria:** a workbook made on one month's export re-runs on the next month's, including renamed columns; v1.9 tagged.
+
+## Version 2.0
 
 ### M13: Notebooks and reports 🔜
 
@@ -204,7 +208,7 @@ v1.8.0 was released on 2026-12-23. v1.8.1, the same day, fixes the workbench sta
 - Compare two results or files: schema differences, row counts and changed values
 - Re-test the multithreaded engine ([P-08](P-08-Multithreaded-Engine)) on the 2.0 engine
 
-**Exit criteria for 2.0:** a workbook made on one month's export re-runs on the next month's, including renamed columns; v2.0 tagged.
+**Exit criteria for 2.0:** M13–M15 shipped; v2.0 tagged.
 
 ## Ideas under discussion
 
