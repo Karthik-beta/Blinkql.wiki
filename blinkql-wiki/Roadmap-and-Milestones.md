@@ -169,7 +169,7 @@ Version 1.5 (M9–M11) completes the everyday loop: find, slice and summarise a 
 - Shift+F10 shown as a way to open a column's menu ([#236](https://github.com/Karthik-beta/Blinkql/issues/236))
 - A shared query is still checked after a reload, and when run from Saved or History ([ADR-012](Architecture-Decision-Records#adr-012-ask-before-running-a-shared-query-that-reads-beyond-the-loaded-tables))
 
-v1.8.0 was released on 2026-12-23. v1.8.1, the same day, fixes the workbench staying on "Starting engine…" on some first visits, mainly in private windows ([#327](https://github.com/Karthik-beta/Blinkql/pull/327)). v1.8.2, released on 2026-12-25, is a security update: a specially written share link could avoid the question asked before a shared query reads beyond the loaded tables ([#331](https://github.com/Karthik-beta/Blinkql/pull/331)).
+v1.8.0 was released on 2026-12-23. v1.8.1, the same day, fixes the workbench staying on "Starting engine…" on some first visits, mainly in private windows ([#327](https://github.com/Karthik-beta/Blinkql/pull/327)). v1.8.2, released on 2026-12-25, is a security update: a specially written share link could avoid the question asked before a shared query reads beyond the loaded tables ([#331](https://github.com/Karthik-beta/Blinkql/pull/331)). v1.8.3, the same day, retries a failed engine download, so reloading or opening a second tab during a first visit no longer leaves the engine starting for good ([#333](https://github.com/Karthik-beta/Blinkql/pull/333)).
 
 ## Version 1.9
 
