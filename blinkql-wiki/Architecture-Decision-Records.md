@@ -18,6 +18,7 @@ Significant technical decisions are recorded here so contributors can see not on
 | ADR-012 | Ask before running a shared query that reads beyond the loaded tables | Accepted |
 | ADR-013 | Make releases verifiable and contributions certified | Accepted |
 | ADR-014 | Each browser tab keeps its own query tabs | Accepted |
+| ADR-015 | Workbooks are versioned JSON files with the SQL line by line, and never hold rows | Accepted |
 
 ---
 
@@ -245,6 +246,43 @@ Significant technical decisions are recorded here so contributors can see not on
 - ➖ Up to ten tab sets stay in `localStorage` until pruned, and "Clear all data" ([#269](https://github.com/Karthik-beta/Blinkql/issues/269)) must remove them all.
 
 ---
+
+## ADR-015: Workbooks are versioned JSON files with the SQL line by line, and never hold rows
+
+**Status: accepted** on 2026-12-25. Shipped in v1.9.0 ([#337](https://github.com/Karthik-beta/Blinkql/pull/337)).
+
+**Context.** An analysis is more than one query, and people repeat it on next month's file. A share link carries one query and its chart. A `.blinkql` workbook file has to carry several, with their parameter values and chart settings, and enough about the source tables to match renamed columns later. It should read and diff well as plain text, and it may come from a stranger, so reading one is a trust boundary like opening a share link ([ADR-012](#adr-012-ask-before-running-a-shared-query-that-reads-beyond-the-loaded-tables)).
+
+**Decision.** A workbook is indented JSON with `format`, a whole-number `version`, `tables` and `queries`.
+- Each query has a name, its SQL as a list of lines, the values of the parameters it uses, and its chart settings if a chart was drawn from it.
+- Each table has a name and its columns' names and DuckDB types. Only imported tables whose names appear in the queries are listed. An `ENUM` type lists its values, which are data, so it's written as `VARCHAR`.
+- No rows, file names or results are written. Chart settings can include a result column's name, which after a `PIVOT` can be a data value. Values typed into the SQL or a parameter box are part of the query, so they are.
+- Readers ignore fields they don't know, so new fields don't need a new version. The version goes up only for a change an older reader would misread, and a reader refuses any version but its own.
+- Opening checks every field and refuses the whole file, with a reason, if one is wrong, if the file is over 256 KB or if it has over 100 queries. Each query then opens in a new tab and nothing runs.
+- Opened queries go through the check in ADR-012. The tab now remembers that its SQL came from someone else, so a reload no longer skips the question, and the check reads the query with its parameter values filled in, because the workbook's author chose those too.
+- Re-running on a new file leaves the SQL as written. For each table that isn't loaded, the user confirms which imported table to read, and a view with the old name selects its matched columns under their old names, followed by its other columns. The same name matches first, then a name that differs only in case, spaces, underscores or hyphens. Two equally good matches are left for the user to choose between.
+- The view is made only when its name is free. A table that has the name is never replaced, renamed or hidden; the form says what it lacks and how to free the name.
+- Making the views runs no query, and the source can only be an imported table, so the check in ADR-012 still sees every query that reads anything else.
+- The workbooks' table details are kept with the query tabs. The views aren't kept, like any other view made in SQL, so after a reload the user matches again.
+- A small workbook can also travel in a link, after `#workbook=1.`, as the same JSON without indentation in base64url. It opens through the same checks as a file. A link is offered only up to 8,000 characters, and the file is offered instead beyond that.
+
+**Alternatives considered.**
+- *SQL with comment headers:* opens in any SQL tool and reads slightly better, but needs a parser of our own at a trust boundary, and a query whose own comments look like a header would split the file in the wrong place.
+- *JSON with the SQL as one string:* simpler, but a query becomes one long line of `\n`s, and any edit to it changes that whole line in a diff.
+- *YAML or TOML:* readable multi-line text, but a new dependency.
+- *Rewriting table and column names in the SQL:* no view to explain, but a name can also be an alias, a string or a column of another table, so replacing text can change what a query means.
+- *A temporary view that hides a table of the same name:* would handle a new file that took the old name, but the table list, statistics and Forget would then act on a different table from the one shown.
+- *Making the views again after a reload:* saves a step, but would point queries at a file without the user confirming it.
+- *A DuckDB database or a zip:* not readable as text, and an easy place for data to slip in.
+
+**Consequences.**
+- ➕ `JSON.parse` does the parsing, so there's only checking left to get right, and nothing in the SQL can be mistaken for structure.
+- ➕ A one-line change to a query is a one-line diff, and column mapping and links can be built on version 1.
+- ➖ Double quotes in SQL are escaped (`\"`), and a query can't be copied straight from the file into another tool.
+- ➖ A tab's chart is kept only while its SQL is the one the chart was drawn from. Editing the query drops the chart from the workbook until it's drawn again.
+- ➖ Tables are matched to queries by name, so a table that only shares a name with a column or a word in a comment is listed too.
+- ➖ When the new file itself took the old name and has renamed columns, the user has to import it again under another name and forget the first copy.
+- ➖ Matches chosen by hand have to be chosen again after a reload or an engine restart.
 
 ## Proposing a new ADR
 

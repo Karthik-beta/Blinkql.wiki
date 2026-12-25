@@ -173,7 +173,7 @@ v1.8.0 was released on 2026-12-23. v1.8.1, the same day, fixes the workbench sta
 
 ## Version 1.9
 
-### M12: Workbooks 🛠️
+### M12: Workbooks ✅
 
 *Goal: keep an analysis and re-run it on next month's file.*
 
@@ -182,6 +182,8 @@ v1.8.0 was released on 2026-12-23. v1.8.1, the same day, fixes the workbench sta
 - Share a small workbook as a link, with a file download when the link gets too long
 
 **Exit criteria:** a workbook made on one month's export re-runs on the next month's, including renamed columns; v1.9 tagged.
+
+v1.9.0 was released on 2026-12-25 ([#337](https://github.com/Karthik-beta/Blinkql/pull/337)). The format and its limits are in [ADR-015](Architecture-Decision-Records#adr-015-workbooks-are-versioned-json-files-with-the-sql-line-by-line-and-never-hold-rows).
 
 ## Version 2.0
 
